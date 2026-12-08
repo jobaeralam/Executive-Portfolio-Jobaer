@@ -14,13 +14,13 @@
 
   var RESUME = {
     name: 'S M JOBAER ALAM',
-    headline: 'Microsoft 365 Enterprise Administrator Expert | Azure Solutions Architect Expert | Microsoft Security Specialist',
+    headline: 'Microsoft 365, Azure & Security Engineer | Entra ID · Zero Trust · Defender XDR · Sentinel · Intune',
     contact: [
       'Dhaka, Bangladesh (UTC+6) | +880 1712 695028 | jalam@jobaeralam.com',
       'www.jobaeralam.com | linkedin.com/in/smjobaeralam'
     ],
     availability: 'Open to remote, on-site and relocation roles in the USA, Canada and EU, and to freelance and contract projects.',
-    summary: 'Microsoft cloud and security professional with 16+ years in enterprise IT, including infrastructure across 37 branch locations. Hands-on in Microsoft 365, Entra ID, Azure, Zero Trust security, hybrid Windows Server, networking and PowerShell automation, with ISO/IEC 27001 and 27701 control support and ITIL service delivery.',
+    summary: 'Microsoft 365, Azure and security engineer with 16+ years in enterprise IT, including infrastructure across 37 branch locations. Certified Cybersecurity Architect Expert (SC-100, SC-200, SC-300), Enterprise Administrator Expert (MS-102) and Azure Solutions Architect Expert (AZ-305). Hands-on in Entra ID and Conditional Access, Defender XDR and Microsoft Sentinel, Intune, Purview, Azure infrastructure, hybrid Windows Server and PowerShell/Graph automation, with ISO/IEC 27001 and 27701 control support and ITIL service delivery. Based in UTC+6 with dedicated remote setup and overlap with US, Canada, UK and EU business hours.',
     achievements: [
       ['Zero Trust identity', 'Removed standing Global Administrator access with PIM, enforced Conditional Access and phishing-resistant MFA, and connected Defender XDR with Microsoft Sentinel.'],
       ['Multi-site scale', 'Sustained 99.9% infrastructure availability across 37 telecom branches with FortiGate IPsec VPNs, Active Directory replication and virtualization.'],
