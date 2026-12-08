@@ -1,26 +1,26 @@
 {
   "trailingSlash": "never",
   "routes": [
-    {
-      "route": "/resume",
-      "rewrite": "/resume.html"
-    }
+    { "route": "/resume", "rewrite": "/resume.html" },
+    { "route": "/top", "rewrite": "/index.html" },
+    { "route": "/expertise", "rewrite": "/index.html" },
+    { "route": "/experience", "rewrite": "/index.html" },
+    { "route": "/case-studies", "rewrite": "/index.html" },
+    { "route": "/hire-me", "rewrite": "/index.html" },
+    { "route": "/tools", "rewrite": "/index.html" },
+    { "route": "/learning", "rewrite": "/index.html" },
+    { "route": "/about", "rewrite": "/index.html" },
+    { "route": "/faq", "rewrite": "/index.html" },
+    { "route": "/contact", "rewrite": "/index.html" }
   ],
-  "navigationFallback": {
-    "rewrite": "/index.html",
-    "exclude": [
-      "/resume.html",
-      "/css/*",
-      "/js/*",
-      "/images/*",
-      "/downloads/*",
-      "/*.{ico,png,jpg,jpeg,webp,svg,css,js,zip,pdf,mp4,json,txt,xml}"
-    ]
+  "responseOverrides": {
+    "404": { "rewrite": "/404.html" }
   },
   "globalHeaders": {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "SAMEORIGIN",
-    "Referrer-Policy": "strict-origin-when-cross-origin"
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()"
   },
   "mimeTypes": {
     ".css": "text/css",
