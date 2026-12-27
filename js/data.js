@@ -26,6 +26,28 @@
 
     FREE_TOOLS_CATALOG: [
       {
+        id: 'autopilot-operational-tools',
+        name: 'Autopilot operational tools',
+        version: 'v1.0.0',
+        category: 'automation',
+        categoryLabel: 'Automation',
+        shortDesc: 'Zero-dependency Windows Autopilot & Intune toolkit (WPF GUI, CLI & USB OOBE launchers) for 4K hardware hash capture, direct Graph enrollment, and pre-flight readiness diagnostics.',
+        fullDesc: 'Autopilot operational tools (v1.0.0) built by S M Jobaer Alam. A zero-dependency Windows PowerShell suite (Modern Dark WPF GUI, interactive console TUI, unattended CLI, and OOBE Shift+F10 USB launchers) that talks directly to Windows WMI (MDM_DevDetail_Ext01) and Microsoft Graph REST APIs—no NuGet or PSGallery module installs required on fresh laptops.',
+        features: [
+          '4K Hardware Hash & Remote Collection: Extracts MDM_DevDetail_Ext01 hardware hash, BIOS serial, make/model, and OS edition locally or across remote PCs via CIM/WMI.',
+          'USB Master CSV Append Mode (OOBE Ready): Zero-click Run-USB-QuickCapture.cmd works in Windows OOBE (Shift+F10), appending strict UTF-8 (no BOM) Intune CSV rows with duplicate-serial protection.',
+          'Direct Online Intune Enrollment (Zero External Modules): Uploads directly to Microsoft Graph via Interactive Device Code or unattended App-Only Service Principal, assigns Group Tags, and triggers Autopilot Sync.',
+          'Pre-Flight Diagnostics & Dual UI: Validates TPM 2.0, UEFI/Secure Boot, Windows Edition, WMI hash health, and TCP 443 Autopilot endpoints via dark-mode WPF GUI or console TUI.'
+        ],
+        requirements: 'Windows 10 / Windows 11 (Pro, Enterprise, Education) • PowerShell 5.1+ (Zero external modules) • Administrator / OOBE (Shift+F10)',
+        packageInfo: '26.12 KB (.zip) • Freeware / MIT',
+        usage: 'Extract ZIP -> Run Run-Autopilot-GUI.cmd (WPF GUI), Run-Autopilot-CLI.cmd (TUI), or Run-USB-QuickCapture.cmd during OOBE (Shift+F10)',
+        sha256: '4B8719A5E830DD6DA4CA6811F6D09246A53DEAA86D52CB64BC21A57D402C4329',
+        fileName: 'Autopilot-Operational-Tools-v1.0.0.zip',
+        downloadUrl: 'downloads/Autopilot-Operational-Tools-v1.0.0.zip',
+        isLiveFile: true
+      },
+      {
         id: 'inventory-management-jobaer',
         name: 'Inventory Management by Jobaer',
         version: 'v1.0.0',
