@@ -97,7 +97,25 @@
         <a href="/experience" class="js-nav-link" data-section="experience">Experience</a>
         <a href="/case-studies" class="js-nav-link" data-section="case-studies">Case Studies</a>
         <a href="/hire-me" class="js-nav-link" data-section="hire-me">Hire Me</a>
-        <a href="/tools" class="js-nav-link" data-section="tools">Free Tools</a>
+        <div class="nav-dropdown" id="nav-tools-dropdown">
+          <button type="button" class="nav-dropdown-trigger" data-nav-parent="tools" aria-haspopup="true" aria-expanded="false" aria-controls="nav-tools-menu">
+            <span>Free Tools</span>
+            <svg class="nav-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div id="nav-tools-menu" class="nav-dropdown-menu" role="menu" aria-label="Free Tools submenu">
+            <a href="https://careermatch.jobaeralam.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-item" role="menuitem">
+              <span>Career Analysis</span>
+              <svg class="nav-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </a>
+            <a href="/tools" class="nav-dropdown-item js-nav-link" data-section="tools" role="menuitem">
+              <span>Free Tools</span>
+            </a>
+          </div>
+        </div>
         <a href="/learning" class="js-nav-link" data-section="learning">Learning</a>
         <a href="/about" class="js-nav-link" data-section="about">About</a>
         <a href="/faq" class="js-nav-link" data-section="faq">FAQ</a>
@@ -135,7 +153,25 @@
         <a href="/experience" class="js-mobile-link js-nav-link" data-section="experience">Experience</a>
         <a href="/case-studies" class="js-mobile-link js-nav-link" data-section="case-studies">Case Studies</a>
         <a href="/hire-me" class="js-mobile-link js-nav-link" data-section="hire-me">Hire Me (USA/Canada/EU Roles &amp; Freelance)</a>
-        <a href="/tools" class="js-mobile-link js-nav-link" data-section="tools">My Developed Tools / Software (Free)</a>
+        <div class="mobile-nav-dropdown">
+          <button type="button" class="mobile-nav-dropdown-trigger" data-nav-parent="tools" aria-expanded="false" aria-controls="mobile-tools-submenu">
+            <span>Free Tools</span>
+            <svg class="nav-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div id="mobile-tools-submenu" class="mobile-nav-submenu" hidden>
+            <a href="https://careermatch.jobaeralam.com" target="_blank" rel="noopener noreferrer" class="mobile-nav-subitem js-close-mobile-drawer">
+              <span>Career Analysis</span>
+              <svg class="nav-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </a>
+            <a href="/tools" class="mobile-nav-subitem js-mobile-link js-nav-link" data-section="tools">
+              <span>Free Tools</span>
+            </a>
+          </div>
+        </div>
         <a href="/learning" class="js-mobile-link js-nav-link" data-section="learning">Learning (M365, Cloud &amp; Security)</a>
         <a href="/about" class="js-mobile-link js-nav-link" data-section="about">About</a>
         <a href="/faq" class="js-mobile-link js-nav-link" data-section="faq">FAQ</a>
