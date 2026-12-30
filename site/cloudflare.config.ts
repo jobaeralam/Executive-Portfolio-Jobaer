@@ -14,7 +14,8 @@ export default defineConfig(() => ({
       GITHUB_CLIENT_SECRET: bindings.secret(),
       SESSION_SECRET: bindings.secret(),       // signs the dashboard session cookie
       ADMIN_GITHUB_USERS: bindings.secret(),   // GitHub usernames allowed into /admin
-      // MEDIA: bindings.r2({ name: 'jobaeralam-media' }), // enable after turning on R2 (needs a card on file)
+      AZURE_STORAGE_ACCOUNT: bindings.secret(), // Azure Blob Storage for uploads
+      AZURE_STORAGE_KEY: bindings.secret(),
     },
   },
 }));
