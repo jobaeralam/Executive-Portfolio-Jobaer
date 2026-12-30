@@ -26,5 +26,7 @@ npm test
 Save draft -> Preview draft (admin only, never indexed) -> Publish. Each publish keeps the previous version for
 one-click restore. Public pages are edge-cached ~60 s, so a publish shows within about a minute.
 
-## Not built yet
-Image / file uploads (Cloudflare R2). Until then, images and downloads are files in `public/`.
+## Media
+Upload images, PDFs and ZIPs at `/admin/media` (or with the "Upload file…" button beside any image/link field).
+Files are stored in Cloudflare R2 (bucket `jobaeralam-media`, created automatically or with `npx cf` on first deploy)
+and served from `/media/...` with a one-year cache. Existing images and downloads in `public/` keep working.

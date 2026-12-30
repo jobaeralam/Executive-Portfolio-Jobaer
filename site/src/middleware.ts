@@ -25,7 +25,8 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
     if (ctx.request.method !== 'GET' && ctx.request.method !== 'HEAD') {
       const origin = ctx.request.headers.get('origin');
       const sameOrigin = origin ? new URL(origin).host === ctx.url.host : false;
-      const jsonBody = (ctx.request.headers.get('content-type') ?? '').includes('application/json') || ctx.request.headers.get('content-length') === '0';
+      const ct = ctx.request.headers.get('content-type') ?? '';
+      const jsonBody = ct.includes('application/json') || ctx.request.headers.get('content-length') === '0' || (pathname === '/api/admin/media' && ct.includes('multipart/form-data')) || (pathname === '/api/admin/media' && ctx.request.method === 'DELETE');
       if (!sameOrigin || !jsonBody) return new Response(JSON.stringify({ ok: false, error: 'bad_request_origin' }), { status: 403, headers: { 'Content-Type': 'application/json' } });
     }
     (ctx.locals as any).admin = admin;

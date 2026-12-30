@@ -27,6 +27,14 @@
       const long = s.ui === 'long' || s.ui === 'html' || (typeof value === 'string' && value.length > 90);
       const i = long ? el('textarea', { value: value ?? '', className: s.ui === 'html' || s.ui === 'long' ? 'long' : '' }) : el('input', { type: s.ui === 'color' ? 'text' : 'text', value: value ?? '' });
       const f = field(name, i, () => (optional && i.value === '' ? undefined : i.value));
+      if (s.ui === 'url' || /(^|[a-z])(image|photo|src|url|href|file|pdf|download|logo|avatar)$/i.test(name || '')) {
+        const fi = el('input', { type: 'file', hidden: true, accept: 'image/*,.pdf,.zip', onchange: async () => {
+          const file = fi.files[0]; if (!file) return; const fd = new FormData(); fd.append('file', file);
+          status('Uploading…'); const r = await fetch('/api/admin/media', { method: 'POST', body: fd }).then((x) => x.json()).catch(() => ({ ok: false }));
+          if (r.ok) { i.value = r.url; status('Uploaded. Save draft to keep it.', 'ok'); } else status('Upload failed: ' + (r.error || 'error'), 'bad'); fi.value = '';
+        } });
+        f.node.append(fi, el('button', { type: 'button', className: 'small', textContent: 'Upload file…', onclick: () => fi.click() }));
+      }
       if (s.ui === 'html') f.node.append(el('div', { className: 'small', textContent: 'Allowed formatting: <strong>, <em>, <code>, <br>, <a href="…">. Anything else is escaped.' }));
       return f;
     }

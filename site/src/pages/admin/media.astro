@@ -1,0 +1,26 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+export const prerender = false;
+---
+<AdminLayout title="Media">
+  <h1>Media</h1>
+  <p class="small">Images (png, jpg, webp, gif, avif), PDF and ZIP, up to 25 MB. Copy the link into any image or URL field.</p>
+  <div class="card row"><input type="file" id="file" accept="image/*,.pdf,.zip"><button class="primary" id="up">Upload</button><span id="status"></span></div>
+  <div id="list">Loading…</div>
+  <script is:inline>
+    const $=(i)=>document.getElementById(i);const st=(m,c)=>{$('status').textContent=m;$('status').className=c||''};
+    async function load(){const r=await fetch('/api/admin/media').then(x=>x.json());const box=$('list');box.textContent='';
+      if(!r.ok){box.textContent='Storage is not connected ('+r.error+').';return}
+      if(!r.items.length){box.textContent='Nothing uploaded yet.';return}
+      for(const m of r.items){const c=document.createElement('div');c.className='card row';
+        if(m.type.startsWith('image/')){const im=document.createElement('img');im.src=m.url;im.alt='';im.style.cssText='width:56px;height:56px;object-fit:cover;border-radius:8px';c.append(im)}
+        const t=document.createElement('div');t.className='grow';const a=document.createElement('a');a.href=m.url;a.target='_blank';a.textContent=m.url;const s=document.createElement('div');s.className='small';s.textContent=Math.round(m.size/1024)+' KB · '+new Date(m.uploaded).toLocaleString();t.append(a,s);
+        const cp=document.createElement('button');cp.textContent='Copy link';cp.onclick=()=>navigator.clipboard.writeText(location.origin+m.url).then(()=>st('Link copied','ok'));
+        const d=document.createElement('button');d.className='danger';d.textContent='Delete';d.onclick=async()=>{if(confirm('Delete this file? Pages still linking to it will break.')){await fetch('/api/admin/media?key='+encodeURIComponent(m.key),{method:'DELETE'});load()}};
+        c.append(t,cp,d);box.append(c)}}
+    $('up').onclick=async()=>{const f=$('file').files[0];if(!f)return st('Choose a file first','bad');const fd=new FormData();fd.append('file',f);st('Uploading…');
+      const r=await fetch('/api/admin/media',{method:'POST',body:fd}).then(x=>x.json()).catch(()=>({ok:false}));
+      if(r.ok){st('Uploaded','ok');$('file').value='';load()}else st('Failed: '+(r.error||'error'),'bad')};
+    load();
+  </script>
+</AdminLayout>

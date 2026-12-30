@@ -10,6 +10,7 @@ export default defineConfig(() => ({
     env: {
       DATABASE_URL: bindings.secret(),   // Neon connection string
       RESEND_API_KEY: bindings.secret(), // Resend key (sending access)
+      MEDIA: bindings.r2({ name: 'jobaeralam-media' }), // uploaded images and files
     },
   },
 }));
