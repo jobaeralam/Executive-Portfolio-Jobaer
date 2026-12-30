@@ -3,6 +3,7 @@
 /* Contact form helpers: validation, escaping, email templates, Resend client.
    Kept free of Azure dependencies so it can be unit-tested with plain Node. */
 
+var template = require('./thankyou-template');
 var LIMITS = { name: 100, email: 254, org: 150, type: 120, message: 5000 };
 var EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 
@@ -45,20 +46,11 @@ function autoReplyEmail(d, cfg) {
   var first = d.name.split(/\s+/)[0];
   var subject = 'Thank you for contacting S M Jobaer Alam';
   var text = 'Hello ' + first + ',\n\n'
-    + 'Thank you for your message about "' + d.type + '". I have received it and will review it and reply to you personally as soon as I can.\n\n'
-    + 'If you would like to add anything, just reply to this email.\n\n'
-    + 'Best regards,\nS M Jobaer Alam\nMicrosoft 365, Azure & Security Engineer\nhttps://www.jobaeralam.com\nhttps://www.linkedin.com/in/smjobaeralam\n\n'
+    + 'Thank you for your message about "' + d.type + '". I have received it and will reply to you personally.\n\n'
+    + 'You can reply to this email to add more details.\n\n'
+    + 'Best regards,\nS M Jobaer Alam\nhttps://www.jobaeralam.com\n\n'
     + '--\nThis is an automatic confirmation. Your details are used only to respond to your enquiry.\n';
-  var html = '<div style="font-family:Segoe UI,Arial,sans-serif;font-size:15px;line-height:1.55;color:#0F172A;max-width:560px">'
-    + '<div style="background:#0284C7;color:#fff;padding:14px 18px;border-radius:10px 10px 0 0;font-weight:700;font-size:16px">S M Jobaer Alam</div>'
-    + '<div style="border:1px solid #E2E8F0;border-top:0;padding:18px;border-radius:0 0 10px 10px">'
-    + '<p>Hello ' + esc(first) + ',</p>'
-    + '<p>Thank you for your message about <b>' + esc(d.type) + '</b>. I have received it and will review it and reply to you personally as soon as I can.</p>'
-    + '<p>If you would like to add anything, just reply to this email.</p>'
-    + '<p style="margin-bottom:4px">Best regards,<br><b>S M Jobaer Alam</b><br>Microsoft 365, Azure &amp; Security Engineer</p>'
-    + '<p style="margin-top:4px"><a href="https://www.jobaeralam.com" style="color:#0369A1">www.jobaeralam.com</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/smjobaeralam" style="color:#0369A1">LinkedIn</a></p>'
-    + '<p style="font-size:12px;color:#64748B;border-top:1px solid #E2E8F0;padding-top:10px">This is an automatic confirmation. Your details are used only to respond to your enquiry.</p>'
-    + '</div></div>';
+  var html = template.render(first, d.type, esc);
   return { from: cfg.replyFrom, to: [d.email], reply_to: cfg.to, subject: subject, text: text, html: html };
 }
 
