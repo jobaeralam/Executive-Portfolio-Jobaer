@@ -1,9 +1,10 @@
 ---
 import AdminLayout from '../../../layouts/AdminLayout.astro';
-import { isKey } from '../../../lib/admin/http';
-export const prerender = false;
+import { contentKeys } from '../../../content/schema';
+export function getStaticPaths() {
+  return contentKeys.map((key) => ({ params: { key } }));
+}
 const { key } = Astro.params;
-if (!isKey(key)) return Astro.rewrite('/404');
 ---
 <AdminLayout title={`Edit ${key}`}>
   <div class="row"><a href="/admin">← All sections</a><h1 class="grow" style="margin:0">Edit: {key}</h1><span id="draftpill" class="pill draft" hidden>unpublished draft</span></div>
@@ -12,7 +13,6 @@ if (!isKey(key)) return Astro.rewrite('/404');
   <div class="bar">
     <button class="primary" id="save">Save draft</button>
     <button id="publish">Publish</button>
-    <a class="btn" id="preview" href={`/?preview=1`} target="_blank" rel="noopener">Preview draft ↗</a>
     <button class="danger" id="discard">Discard draft</button>
     <span id="status"></span>
   </div>

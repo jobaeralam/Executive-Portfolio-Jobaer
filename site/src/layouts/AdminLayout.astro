@@ -7,5 +7,5 @@ const { title = 'Dashboard', nav = true } = Astro.props;
 <link rel="stylesheet" href="/admin-assets/admin.css"></head>
 <body>
 {nav && <header class="top"><b>Site dashboard</b><a href="/admin">Content</a><a href="/admin/media">Media</a><a href="/admin/messages">Messages</a><a href="/" target="_blank" rel="noopener">View site ↗</a>
-<form method="post" action="/api/auth/logout" style="margin:0"><button>Sign out</button></form></header>}
+<a href="/.auth/logout?post_logout_redirect_uri=/">Sign out</a></header>}
 <main><slot /></main></body></html>

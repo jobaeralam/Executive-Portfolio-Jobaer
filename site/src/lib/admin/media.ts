@@ -70,7 +70,7 @@ export function mediaStore(env: any) {
       async remove(key: string) { await call('DELETE', `/${CONTAINER}/${key}`); },
     };
   }
-  if (!import.meta.env.DEV) return null;
+  if (process.env.PORTAL_DEV !== '1') return null;
   const mem: Map<string, Obj> = ((globalThis as any).__devmedia ??= new Map());
   return {
     async put(name: string, data: ArrayBuffer, type: string) { const key = `${rand()}-${safeName(name)}`; mem.set(key, { body: data, type, size: data.byteLength, uploaded: new Date().toISOString() }); return key; },

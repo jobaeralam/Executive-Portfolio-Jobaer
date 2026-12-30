@@ -1,13 +1,10 @@
 ---
 import AdminLayout from '../../layouts/AdminLayout.astro';
-export const prerender = false;
-const dev = import.meta.env.DEV;
 ---
 <AdminLayout title="Sign in" nav={false}>
   <div class="card" style="max-width:420px;margin:12vh auto">
     <h2>Dashboard sign-in</h2>
     <p class="small">Only approved GitHub accounts can edit this site.</p>
-    <a class="btn primary" href="/api/auth/login">Sign in with GitHub</a>
-    {dev && <p><a href="/api/auth/dev">Local development sign-in</a></p>}
+    <a class="btn primary" href="/.auth/login/github?post_login_redirect_uri=/admin">Sign in with GitHub</a>
   </div>
 </AdminLayout>

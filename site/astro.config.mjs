@@ -1,13 +1,11 @@
 import { defineConfig } from 'astro/config';
-import cloudflare from '@astrojs/cloudflare';
 
+// Fully static output: pages are rendered at build time from the content database (see src/lib/content.ts)
+// and deployed to Azure Static Web Apps. The dashboard API runs as an Azure Function (src/api, bundled into api/dist).
 export default defineConfig({
   site: 'https://www.jobaeralam.com',
-  output: 'server',
-  // No Astro <Image> or sessions are used, so skip the extra Cloudflare bindings (Images, KV).
-  adapter: cloudflare({ imageService: 'passthrough' }),
-  session: false,
+  output: 'static',
   trailingSlash: 'never',
-  build: { inlineStylesheets: 'auto' },
+  build: { format: 'file', inlineStylesheets: 'auto' },
   compressHTML: true,
 });

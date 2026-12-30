@@ -116,7 +116,7 @@
     if (!r.versions.length) v.textContent = 'No earlier versions yet — one is saved each time you publish.';
     for (const x of r.versions) {
       v.append(el('div', { className: 'row' }, el('span', { className: 'grow', textContent: new Date(x.createdAt).toLocaleString() + (x.createdBy ? ' · ' + x.createdBy : '') }),
-        el('button', { textContent: 'Restore as live', onclick: async () => { if (!confirm('Make this version live now?')) return; const q = await api('/api/admin/content/' + KEY + '?action=rollback', 'POST', { version: x.id }); status(q.ok ? 'Restored.' : 'Restore failed.', q.ok ? 'ok' : 'bad'); if (q.ok) load(); } })));
+        el('button', { textContent: 'Restore as live', onclick: async () => { if (!confirm('Make this version live now?')) return; const q = await api('/api/admin/content/' + KEY + '?action=rollback', 'POST', { version: x.id }); status(q.ok ? (q.rebuild ? 'Restored. The site is rebuilding (about 2 minutes).' : 'Restored in the database; the site rebuild is not configured.') : 'Restore failed.', q.ok ? 'ok' : 'bad'); if (q.ok) load(); } })));
     }
   }
   async function save() {
@@ -125,7 +125,7 @@
     status('Not saved: ' + (r.issues ? r.issues.slice(0, 3).map((i) => i.path + ' ' + i.message).join('; ') : r.error || r.status), 'bad'); return false;
   }
   $('save').onclick = save;
-  $('publish').onclick = async () => { if (!(await save())) return; const r = await api('/api/admin/content/' + KEY + '?action=publish', 'POST'); status(r.ok ? 'Published. Visitors see it within about a minute.' : 'Publish failed: ' + (r.error || r.status), r.ok ? 'ok' : 'bad'); if (r.ok) load(); };
+  $('publish').onclick = async () => { if (!(await save())) return; const r = await api('/api/admin/content/' + KEY + '?action=publish', 'POST'); status(r.ok ? (r.rebuild ? 'Published. The site is rebuilding and will show it in about 2 minutes.' : 'Published to the database, but the automatic site rebuild is not configured, so it will not appear until the next deploy.') : 'Publish failed: ' + (r.error || r.status), r.ok ? 'ok' : 'bad'); if (r.ok) load(); };
   $('discard').onclick = async () => { if (!confirm('Throw away the unpublished draft?')) return; const r = await api('/api/admin/content/' + KEY + '?action=discard', 'POST'); status(r.ok ? 'Draft discarded.' : 'Failed.', r.ok ? 'ok' : 'bad'); load(); };
   load();
 })();

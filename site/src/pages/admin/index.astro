@@ -1,11 +1,10 @@
 ---
 import AdminLayout from '../../layouts/AdminLayout.astro';
-export const prerender = false;
 const labels: Record<string, string> = { site:'Site settings & contact details', hero:'Hero', expertise:'Expertise', experience:'Experience', caseStudies:'Case studies', hire:'Hire / services', tools:'Free tools', learning:'Learning', about:'About', faq:'FAQ', contact:'Contact section', inquirySuggestions:'AI assistant suggestions', m365Checklist:'M365 checklist', resume:'Resume', seo:'SEO & metadata', navigation:'Navigation' };
 ---
 <AdminLayout title="Content">
   <h1>Content</h1>
-  <p class="small">Edit a section, save a draft, preview it, then publish. Visitors see changes within about a minute.</p>
+  <p class="small">Edit a section, save a draft, then publish. Publishing rebuilds the site; visitors see the change in about 2 minutes.</p>
   <div id="list"></div>
   <script is:inline define:vars={{ labels }}>
     fetch('/api/admin/content').then(r=>r.json()).then(d=>{

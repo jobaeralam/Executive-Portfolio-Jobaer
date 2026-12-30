@@ -98,7 +98,7 @@ export async function fileStore(): Promise<Store> {
 
 export async function getStore(env: { DATABASE_URL?: string }): Promise<Store | null> {
   if (env.DATABASE_URL) return neonStore(env.DATABASE_URL);
-  if (import.meta.env.DEV) return fileStore();
+  if (process.env.PORTAL_DEV === '1') return fileStore();
   return null;
 }
 export const allKeys = contentKeys as string[];

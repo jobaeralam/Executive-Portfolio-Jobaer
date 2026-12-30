@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { safeUrl, sanitizeHtml, cleanBySchema } from './sanitize.ts';
-import { signSession, verifySession } from './auth.ts';
+import { getAdmin } from './auth.ts';
 
 test('safeUrl blocks script-capable schemes', () => {
   assert.equal(safeUrl('javascript:alert(1)'), '');
@@ -30,12 +30,14 @@ test('cleanBySchema sanitizes html fields and urls only', () => {
   assert.equal(out.plain, '<b>keep</b>');
 });
 
-test('session tokens: valid, tampered, expired, wrong secret', async () => {
-  const t = await signSession('secret-one-0123456789', 'octo');
-  assert.equal(await verifySession('secret-one-0123456789', t), 'octo');
-  assert.equal(await verifySession('secret-two-0123456789', t), null);
-  assert.equal(await verifySession('secret-one-0123456789', t.slice(0, -2) + 'xx'), null);
-  assert.equal(await verifySession('secret-one-0123456789', await signSession('secret-one-0123456789', 'octo', -10)), null);
-  assert.equal(await verifySession(undefined, t), null);
-  assert.equal(await verifySession('secret-one-0123456789', undefined), null);
+const principal = (o: object) => new Headers({ 'x-ms-client-principal': Buffer.from(JSON.stringify(o)).toString('base64') });
+
+test('getAdmin: only allow-listed GitHub users', () => {
+  const env = { ADMIN_GITHUB_USERS: 'JobaerAlam, other' };
+  assert.equal(getAdmin(principal({ identityProvider: 'github', userDetails: 'jobaeralam', userRoles: ['authenticated'] }), env), 'jobaeralam');
+  assert.equal(getAdmin(principal({ identityProvider: 'github', userDetails: 'stranger', userRoles: [] }), env), null);
+  assert.equal(getAdmin(principal({ identityProvider: 'aad', userDetails: 'jobaeralam', userRoles: [] }), env), null);
+  assert.equal(getAdmin(new Headers(), env), null);
+  assert.equal(getAdmin(new Headers({ 'x-ms-client-principal': '%%%not-base64' }), env), null);
+  assert.equal(getAdmin(principal({ identityProvider: 'github', userDetails: 'jobaeralam', userRoles: [] }), {}), null);
 });

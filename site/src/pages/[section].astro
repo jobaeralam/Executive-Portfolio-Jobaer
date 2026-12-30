@@ -2,8 +2,9 @@
 import HomePage from '../components/HomePage.astro';
 
 // Section permalinks (/tools, /faq, ...) serve the home page; the client script scrolls to the section.
-const sections = ['top', 'expertise', 'experience', 'case-studies', 'hire-me', 'tools', 'learning', 'about', 'faq', 'contact'];
-const { section } = Astro.params;
-if (!section || !sections.includes(section)) return Astro.rewrite('/404');
+export function getStaticPaths() {
+  const sections = ['top', 'expertise', 'experience', 'case-studies', 'hire-me', 'tools', 'learning', 'about', 'faq', 'contact'];
+  return sections.map((section) => ({ params: { section } }));
+}
 ---
 <HomePage />
