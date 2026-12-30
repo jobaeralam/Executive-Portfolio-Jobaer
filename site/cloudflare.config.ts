@@ -10,7 +10,11 @@ export default defineConfig(() => ({
     env: {
       DATABASE_URL: bindings.secret(),   // Neon connection string
       RESEND_API_KEY: bindings.secret(), // Resend key (sending access)
-      MEDIA: bindings.r2({ name: 'jobaeralam-media' }), // uploaded images and files
+      GITHUB_CLIENT_ID: bindings.secret(),     // GitHub OAuth app (dashboard sign-in)
+      GITHUB_CLIENT_SECRET: bindings.secret(),
+      SESSION_SECRET: bindings.secret(),       // signs the dashboard session cookie
+      ADMIN_GITHUB_USERS: bindings.secret(),   // GitHub usernames allowed into /admin
+      // MEDIA: bindings.r2({ name: 'jobaeralam-media' }), // enable after turning on R2 (needs a card on file)
     },
   },
 }));
