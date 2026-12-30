@@ -1,0 +1,23 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+export const prerender = false;
+const labels: Record<string, string> = { site:'Site settings & contact details', hero:'Hero', expertise:'Expertise', experience:'Experience', caseStudies:'Case studies', hire:'Hire / services', tools:'Free tools', learning:'Learning', about:'About', faq:'FAQ', contact:'Contact section', inquirySuggestions:'AI assistant suggestions', m365Checklist:'M365 checklist', resume:'Resume', seo:'SEO & metadata', navigation:'Navigation' };
+---
+<AdminLayout title="Content">
+  <h1>Content</h1>
+  <p class="small">Edit a section, save a draft, preview it, then publish. Visitors see changes within about a minute.</p>
+  <div id="list"></div>
+  <script is:inline define:vars={{ labels }}>
+    fetch('/api/admin/content').then(r=>r.json()).then(d=>{
+      const box=document.getElementById('list');
+      if(!d.ok){box.textContent='Database is not connected ('+d.error+').';return;}
+      for(const it of d.items){
+        const c=document.createElement('div');c.className='card row';
+        const t=document.createElement('div');t.className='grow';t.textContent=labels[it.key]||it.key;
+        const p=document.createElement('span');p.className='pill'+(it.hasDraft?' draft':'');p.textContent=it.hasDraft?'unpublished draft':(it.stored?'published':'default content');
+        const a=document.createElement('a');a.className='btn';a.href='/admin/edit/'+it.key;a.textContent='Edit';
+        c.append(t,p,a);box.append(c);
+      }
+    });
+  </script>
+</AdminLayout>

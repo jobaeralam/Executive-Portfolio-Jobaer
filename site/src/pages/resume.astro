@@ -3,13 +3,14 @@ import Layout from '../layouts/Layout.astro';
 import { loadContent } from '../lib/content';
 import { siteEnv } from '../lib/env';
 
-const c = await loadContent(siteEnv());
+const c = await loadContent(siteEnv(), { preview: !!Astro.locals.preview });
 const { site, seo } = c;
 const person = {
   '@context': 'https://schema.org', '@type': 'ProfilePage', url: `https://${site.domain}/resume`,
   mainEntity: { '@type': 'Person', name: site.name, url: `https://${site.domain}`, jobTitle: site.tagline, sameAs: [site.linkedin, site.github, site.upwork].filter(Boolean) },
 };
-Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=600');
+Astro.response.headers.set('Cache-Control', Astro.locals.preview ? 'private, no-store' : 'public, max-age=0, s-maxage=60, stale-while-revalidate=600');
+if (Astro.locals.preview) Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
 ---
 <Layout title={seo.resume.title} description={seo.resume.description} canonical={`https://${site.domain}/resume`} ogImage={seo.home.ogImage} ogType="profile" jsonLd={[person]} theme="dark" data={{ RESUME_DATA: c.resume }} scripts={false}>
   <style is:global>

@@ -1,0 +1,27 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+export const prerender = false;
+---
+<AdminLayout title="Messages">
+  <h1>Messages</h1><div id="list">Loading…</div>
+  <script is:inline>
+    const box=document.getElementById('list');
+    const post=(b)=>fetch('/api/admin/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(load);
+    function load(){fetch('/api/admin/messages').then(r=>r.json()).then(d=>{
+      box.textContent='';
+      if(!d.ok){box.textContent='Database is not connected.';return;}
+      if(!d.items.length){box.textContent='No messages yet.';return;}
+      for(const m of d.items){
+        const c=document.createElement('div');c.className='card msg'+(m.read?'':' unread');
+        const h=document.createElement('b');h.textContent=m.name+' · '+m.email+(m.organization?' · '+m.organization:'');
+        const s=document.createElement('div');s.className='small';s.textContent=m.inquiryType+' · '+new Date(m.createdAt).toLocaleString();
+        const pre=document.createElement('pre');pre.textContent=m.message;
+        const r=document.createElement('div');r.className='row';r.style.marginTop='8px';
+        const b1=document.createElement('button');b1.textContent=m.read?'Mark unread':'Mark read';b1.onclick=()=>post({id:m.id,read:!m.read});
+        const b2=document.createElement('button');b2.className='danger';b2.textContent='Delete';b2.onclick=()=>{if(confirm('Delete this message?'))post({id:m.id,delete:true});};
+        const a=document.createElement('a');a.className='btn';a.href='mailto:'+m.email;a.textContent='Reply';
+        r.append(a,b1,b2);c.append(h,s,pre,r);box.append(c);
+      }});}
+    load();
+  </script>
+</AdminLayout>

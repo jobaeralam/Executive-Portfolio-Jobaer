@@ -16,7 +16,7 @@ import Modals from './Modals.astro';
 import { loadContent } from '../lib/content';
 import { siteEnv } from '../lib/env';
 
-const c = await loadContent(siteEnv());
+const c = await loadContent(siteEnv(), { preview: !!Astro.locals.preview });
 const { site, seo, expertise } = c;
 const sp = Object.fromEntries(c.learning.topics.map((t) => [t.key, t.url]));
 const data = {
@@ -39,7 +39,8 @@ const person = {
   knowsAbout: expertise.skills.flatMap((s) => s.tags).slice(0, 12),
 };
 const h = seo.home;
-Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=600');
+Astro.response.headers.set('Cache-Control', Astro.locals.preview ? 'private, no-store' : 'public, max-age=0, s-maxage=60, stale-while-revalidate=600');
+if (Astro.locals.preview) Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
 ---
 <Layout title={h.title} description={h.description} keywords={h.keywords} ogTitle={h.ogTitle} ogDescription={h.ogDescription} ogImage={h.ogImage} canonical={`https://${site.domain}/`} jsonLd={[person]} data={data}>
   <div id="toast-live" class="toast-banner" role="status" aria-live="polite"></div>

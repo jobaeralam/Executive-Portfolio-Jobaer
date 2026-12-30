@@ -1,0 +1,11 @@
+---
+const { title = 'Dashboard', nav = true } = Astro.props;
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>{title} · Admin</title>
+<link rel="stylesheet" href="/admin-assets/admin.css"></head>
+<body>
+{nav && <header class="top"><b>Site dashboard</b><a href="/admin">Content</a><a href="/admin/messages">Messages</a><a href="/" target="_blank" rel="noopener">View site ↗</a>
+<form method="post" action="/api/auth/logout" style="margin:0"><button>Sign out</button></form></header>}
+<main><slot /></main></body></html>

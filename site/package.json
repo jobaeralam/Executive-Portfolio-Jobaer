@@ -12,7 +12,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "node scripts/seed-db.mjs",
-    "test": "node --test src/content/seed.test.mjs src/lib/contact/contact.test.mjs",
+    "test": "node --test src/content/seed.test.mjs src/lib/contact/contact.test.mjs src/lib/admin/admin.test.ts",
     "deploy:check": "cf deploy --dry-run"
   },
   "dependencies": {

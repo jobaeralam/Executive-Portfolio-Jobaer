@@ -1,30 +1,25 @@
 import seed from '../content/seed.json';
 import { schemas, contentKeys, type ContentKey, type SiteContent } from '../content/schema';
+import { getStore } from './admin/store';
 
-/* Content source:
-   - production: Neon Postgres (`content` table, published JSON per key)
-   - local dev / before the database is set up: src/content/seed.json
-   Any key missing from the database falls back to the seed, so the site never breaks. */
-
+/* Content source, in order: the draft (preview only) or published row from the database (Neon in
+   production, a local JSON file in `astro dev`), then src/content/seed.json. Anything missing or
+   invalid falls back to the seed, so a bad edit can never take the public site down. */
 export type Env = { DATABASE_URL?: string };
 
-async function fromDatabase(url: string): Promise<Partial<Record<ContentKey, unknown>>> {
-  const { neon } = await import('@neondatabase/serverless');
-  const sql = neon(url);
-  const rows = (await sql`select key, data from content where data is not null`) as { key: string; data: unknown }[];
-  return Object.fromEntries(rows.map((r) => [r.key, r.data]));
-}
+export async function loadContent(env: Env = {}, opts: { preview?: boolean } = {}): Promise<SiteContent> {
+  const stored: Record<string, unknown> = {};
+  try {
+    const store = await getStore(env);
+    for (const r of (await store?.rows()) ?? []) {
+      const v = opts.preview ? r.draft ?? r.data : r.data;
+      if (v != null) stored[r.key] = v;
+    }
+  } catch (err) { console.error('content: store unavailable, using seed', err); }
 
-export async function loadContent(env: Env = {}): Promise<SiteContent> {
-  let stored: Partial<Record<ContentKey, unknown>> = {};
-  if (env.DATABASE_URL) {
-    try { stored = await fromDatabase(env.DATABASE_URL); }
-    catch (err) { console.error('content: database unavailable, using seed', err); }
-  }
   const out: Record<string, unknown> = {};
-  for (const key of contentKeys) {
-    const candidate = stored[key] ?? (seed as Record<string, unknown>)[key];
-    const parsed = schemas[key].safeParse(candidate);
+  for (const key of contentKeys as ContentKey[]) {
+    const parsed = schemas[key].safeParse(stored[key] ?? (seed as Record<string, unknown>)[key]);
     if (parsed.success) out[key] = parsed.data;
     else {
       console.error(`content: "${key}" failed validation, using seed`, parsed.error.issues[0]);
