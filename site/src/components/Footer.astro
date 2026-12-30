@@ -1,0 +1,31 @@
+---
+import icons from '../content/icons.json';
+import { waLink } from '../lib/util';
+const { c } = Astro.props;
+const { site, navigation: nav } = c;
+const wa = waLink(site.whatsappNumber, site.whatsappMessage);
+const quick = ['expertise', 'experience', 'case-studies', 'hire-me', 'tools', 'learning', 'contact'];
+const label = (id: string) => (id === 'tools' ? nav.toolsMenu.toolsLabel : nav.links.find((l) => l.href === id)?.label ?? id);
+---
+<footer class="site-footer no-print">
+  <div class="container">
+    <div class="footer-row">
+      <div><strong style="color:var(--text-primary);">{site.name}</strong> — {site.tagline}</div>
+      <div class="footer-links">
+        {quick.map((id) => <a href={`/${id}`} class="js-nav-link" data-section={id}>{label(id)}</a>)}
+        <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button type="button" class="link-btn js-open-resume" style="font-size:0.8125rem;">{nav.resumeButton}</button>
+      </div>
+    </div>
+    <div style="margin-top:14px; font-size:0.8125rem; color:var(--text-muted);">
+      &copy; <span id="footer-year">{new Date().getFullYear()}</span> {site.name} ({site.domain}). All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<button type="button" id="back-to-top-btn" class="back-to-top-btn no-print" aria-label="Scroll smoothly back to top" title="Back to Top" set:html={icons.up}></button>
+
+<a href={wa} target="_blank" rel="noopener noreferrer" class="wa-float no-print" aria-label="Chat on WhatsApp">
+  <span class="wa-float-label"><span class="pulse-dot" aria-hidden="true"></span>Chat on WhatsApp &mdash; Replies fast</span>
+  <span class="wa-float-circle" set:html={icons.whatsapp}></span>
+</a>

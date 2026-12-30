@@ -1,0 +1,46 @@
+---
+import icons from '../content/icons.json';
+const { c } = Astro.props;
+const e = c.expertise;
+const toneIcon: Record<string, number> = { blue: 0, emerald: 1, indigo: 2, amber: 3 };
+---
+<section id="expertise" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">{e.eyebrow}</span>
+      <h2 class="section-title">{e.title}</h2>
+      <p class="section-desc">{e.desc}</p>
+    </div>
+
+    <div class="skills-grid">
+      {e.skills.map((s, i) => (
+        <article class="card skill-card">
+          <div class="skill-card-head">
+            <div class="skill-icon" style={`background:var(--badge-${s.tone}-bg); color:var(--badge-${s.tone}-text);`} set:html={icons.skill[toneIcon[s.tone] ?? i % icons.skill.length]}></div>
+            <div><h3>{s.title}</h3><span>{s.subtitle}</span></div>
+          </div>
+          <p>{s.body}</p>
+          <div class="tag-list">{s.tags.map((t) => <span class="tag">{t}</span>)}</div>
+        </article>
+      ))}
+    </div>
+
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+        <div>
+          <span class="eyebrow" style="margin-bottom:4px;">{e.certsEyebrow}</span>
+          <h3 style="margin:0; font-size:1.25rem; font-weight:700;">{e.certsTitle}</h3>
+        </div>
+        <span class="tag" style="font-weight:700;">{e.certsBadge}</span>
+      </div>
+      <div class="certs-grid">
+        {e.certs.map((x) => (
+          <div class="cert-item">
+            <div class="cert-badge-icon" style={`background:${x.color};`}>{x.badge}</div>
+            <div><div class="cert-meta">{x.meta}</div><div class="cert-name">{x.name}</div><div class="cert-code">{x.code}</div></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

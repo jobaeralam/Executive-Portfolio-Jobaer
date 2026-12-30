@@ -1,0 +1,33 @@
+{
+  "name": "jobaeralam-site",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "cf dev",
+    "deploy": "cf deploy",
+    "seed:extract": "node scripts/extract-seed.mjs",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "node scripts/seed-db.mjs",
+    "test": "node --test src/content/seed.test.mjs src/lib/contact/contact.test.mjs",
+    "deploy:check": "cf deploy --dry-run"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^15.0.1",
+    "@neondatabase/serverless": "^1.2.2",
+    "astro": "^7.5.5",
+    "drizzle-orm": "^0.45.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "cf": "^1.4.0",
+    "drizzle-kit": "^0.31.11",
+    "linkedom": "^0.18.15",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

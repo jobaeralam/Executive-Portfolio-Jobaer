@@ -1,0 +1,42 @@
+---
+const { c } = Astro.props;
+const t = c.tools;
+---
+<section id="tools" class="section section-alt">
+  <div class="container">
+    <div class="section-row-head">
+      <div class="section-header" style="margin-bottom:0;">
+        <span class="eyebrow">{t.eyebrow}</span>
+        <h2 class="section-title">{t.title}</h2>
+        <p class="section-desc">{t.desc}</p>
+      </div>
+      <span class="overlap-status">{t.badge}</span>
+    </div>
+
+    <div class="filter-tabs" id="tools-filter-tabs" role="group" aria-label="Filter Free Tools">
+      {t.filters.map((f, i) => (
+        <button type="button" class={`filter-tab${i === 0 ? ' active' : ''}`} aria-pressed={i === 0 ? 'true' : 'false'} data-tool-filter={f.id}>{f.label}</button>
+      ))}
+    </div>
+
+    <div class="tools-grid" id="tools-grid"></div>
+
+    <div id="tools-dropdown-wrap" class="tools-dropdown-wrap" style="display:none;">
+      <button type="button" id="tools-dropdown-toggle" class="tools-dropdown-toggle" aria-expanded="false" aria-controls="tools-dropdown-panel">
+        <span id="tools-dropdown-label">Show More Tools &amp; Software</span>
+      </button>
+      <div id="tools-dropdown-panel" class="tools-dropdown-panel" hidden>
+        <div class="tools-grid tools-dropdown-grid" id="tools-dropdown-grid"></div>
+      </div>
+    </div>
+
+    <div class="tools-cta-banner">
+      <div>
+        <div class="cert-meta" style="margin-bottom:4px;">{t.ctaMeta}</div>
+        <h3 style="margin:0 0 4px; font-size:1.0625rem;">{t.ctaTitle}</h3>
+        <p style="margin:0; font-size:0.875rem; color:var(--text-secondary);">{t.ctaBody}</p>
+      </div>
+      <button type="button" id="tools-request-custom-btn" class="btn btn-primary">Request Custom Tool</button>
+    </div>
+  </div>
+</section>

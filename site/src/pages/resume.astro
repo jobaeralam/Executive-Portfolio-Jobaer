@@ -1,0 +1,52 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { loadContent } from '../lib/content';
+import { siteEnv } from '../lib/env';
+
+const c = await loadContent(siteEnv());
+const { site, seo } = c;
+const person = {
+  '@context': 'https://schema.org', '@type': 'ProfilePage', url: `https://${site.domain}/resume`,
+  mainEntity: { '@type': 'Person', name: site.name, url: `https://${site.domain}`, jobTitle: site.tagline, sameAs: [site.linkedin, site.github, site.upwork].filter(Boolean) },
+};
+Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=600');
+---
+<Layout title={seo.resume.title} description={seo.resume.description} canonical={`https://${site.domain}/resume`} ogImage={seo.home.ogImage} ogType="profile" jsonLd={[person]} theme="dark" data={{ RESUME_DATA: c.resume }} scripts={false}>
+  <style is:global>
+    body { margin: 0; padding: 24px 16px 48px; background: #0B1220; font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
+    @page { margin: 11mm 13mm; }
+    .toolbar, #printable-resume-area { max-width: 880px; margin: 0 auto; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .t-btn { display: inline-flex; align-items: center; justify-content: center; padding: 9px 14px; border-radius: 9px; border: 1px solid rgba(148,163,184,0.3); background: #1E293B; color: #F8FAFC; font: 600 14px "Segoe UI", sans-serif; text-decoration: none; cursor: pointer; }
+    .t-btn:hover { background: #273549; }
+    .t-btn-primary { background: #0369A1; border-color: #0369A1; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 520px) { .t-btn { flex: 1 1 45%; } #printable-resume-area .ats-sheet { padding: 22px 18px; } }
+    @media print { body { padding: 0; background: #FFFFFF; } .toolbar { display: none !important; } #printable-resume-area { max-width: none; } }
+  </style>
+  <nav class="toolbar" aria-label="Resume actions">
+    <a href="/" id="back-link" class="t-btn">&larr; Portfolio</a>
+    <a href={site.resumePdf} download id="btn-dl-pdf" class="t-btn t-btn-primary">Download PDF</a>
+    <button type="button" id="btn-print" class="t-btn">Print</button>
+    <button type="button" id="btn-dl-doc" class="t-btn">Download Word</button>
+    <button type="button" id="btn-dl-txt" class="t-btn">Download Text</button>
+    <button type="button" id="btn-copy-txt" class="t-btn">Copy Text</button>
+  </nav>
+  <h1 class="sr-only">{site.name} — Resume</h1>
+  <main id="printable-resume-area">
+    <noscript><p style="color:#FFFFFF;"><a style="color:#7DD3FC;" href={site.resumePdf}>Download the resume as a PDF</a></p></noscript>
+  </main>
+  <script>
+    import '../scripts/resume.js';
+    const kit = (window as any).RESUME_KIT;
+    const on = (id: string, fn: (this: HTMLElement) => void) => document.getElementById(id)?.addEventListener('click', fn);
+    on('btn-print', () => window.print());
+    on('btn-dl-pdf', function () { /* normal download link */ });
+    on('btn-dl-doc', () => kit.downloadWord());
+    on('btn-dl-txt', () => kit.downloadText());
+    on('btn-copy-txt', function () {
+      const button = this; const done = () => { button.textContent = 'Copied'; setTimeout(() => { button.textContent = 'Copy Text'; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(kit.text()).then(done, () => kit.downloadText()); else kit.downloadText();
+    });
+  </script>
+</Layout>

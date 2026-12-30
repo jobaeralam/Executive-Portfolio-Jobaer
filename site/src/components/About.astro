@@ -1,0 +1,55 @@
+---
+const { c } = Astro.props;
+const a = c.about;
+---
+<section id="about" class="section section-alt">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <span class="eyebrow">{a.eyebrow}</span>
+        <h2 class="section-title">{a.title}</h2>
+        {a.bio.map((b, i) => <p class="about-bio" style={i > 0 ? 'margin-top:12px;' : undefined} set:html={b}></p>)}
+      </div>
+
+      <aside class="card about-profile-card">
+        <div class="profile-top">
+          <div class="avatar-frame">
+            <img src={`/${a.photo.replace(/^\//, '')}`} alt={c.site.name} width="600" height="600" loading="lazy" decoding="async" />
+            <span class="online-dot" title="Available for Opportunities"></span>
+          </div>
+          <div>
+            <h3 style="margin:0 0 3px; font-size:1.125rem;">{a.profileTitle}</h3>
+            <div style="font-size:0.8125rem; color:var(--accent-sky); font-weight:600;">{a.profileSubtitle}</div>
+            <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px;">{a.profileTags.map((t) => <span class="tag">{t}</span>)}</div>
+          </div>
+        </div>
+        <p class="about-profile-cta-note">{a.profileNote}</p>
+        <div class="profile-stats">{a.stats.map((s) => <div class="p-stat"><strong>{s.value}</strong><span>{s.label}</span></div>)}</div>
+      </aside>
+    </div>
+
+    <div class="edu-lang-grid">
+      <div class="card">
+        <h3 style="margin:0 0 12px; font-size:1.0625rem;">{a.educationTitle}</h3>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          {a.education.map((e) => <div class="edu-item"><div class="edu-deg">{e.degree}</div><div class="edu-title">{e.title}</div><div class="edu-inst">{e.institute}</div></div>)}
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 12px; font-size:1.0625rem;">{a.remoteTitle}</h3>
+        <ul style="margin:0; padding-left:18px; color:var(--text-secondary); font-size:0.875rem; display:flex; flex-direction:column; gap:9px;">
+          {a.remote.map((r) => <li set:html={r}></li>)}
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 12px; font-size:1.0625rem;">{a.languagesTitle}</h3>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          {a.languages.map((l) => <div class="lang-item"><span>{l.name}</span><span class="tag">{l.level}</span></div>)}
+          <p style="margin:2px 0 0; font-size:0.8125rem; color:var(--text-muted);">{a.languagesNote}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

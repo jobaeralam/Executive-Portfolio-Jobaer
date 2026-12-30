@@ -1,0 +1,73 @@
+---
+import { waLink } from '../lib/util';
+const { c } = Astro.props;
+const h = c.hire;
+const wa = waLink(c.site.whatsappNumber, h.whatsappMessage);
+const groups = [
+  ['1. Engagement Type', 'builder-engagement', h.builder.engagement],
+  ['2. Primary Technical Focus (Select one or more)', 'builder-domains', h.builder.domains],
+  ['3. Target Timeline', 'builder-timeline', h.builder.timeline],
+] as const;
+---
+<section id="hire-me" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">{h.eyebrow}</span>
+      <h2 class="section-title">{h.title}</h2>
+      <p class="section-desc">{h.desc}</p>
+    </div>
+
+    <div class="hire-grid">
+      <div class="card">
+        <h3 style="margin:0 0 14px; font-size:1.125rem;">{h.optionsTitle}</h3>
+        <div class="models-grid">
+          {h.models.map((m) => (
+            <div class="model-item"><div class="cert-meta">{m.meta}</div><h4>{m.title}</h4><p>{m.body}</p></div>
+          ))}
+        </div>
+        <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="btn btn-primary btn-sm js-open-resume">View My Resume</button>
+          <a href={wa} target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">Schedule Quick Chat</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 6px; font-size:1.125rem;">{h.builder.title}</h3>
+        <p style="margin:0 0 14px; font-size:0.875rem; color:var(--text-secondary);">{h.builder.desc}</p>
+
+        {groups.map(([label, id, chips]) => (
+          <div class="builder-group">
+            <span class="builder-label">{label}</span>
+            <div class="chip-group" id={id}>
+              {chips.map((ch) => <button type="button" class={`choice-chip${ch.active ? ' active' : ''}`} data-val={ch.value}>{ch.label}</button>)}
+            </div>
+          </div>
+        ))}
+
+        <div class="summary-preview-box">
+          <div id="builder-output-text" class="summary-preview-text"></div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" id="builder-load-form-btn" class="btn btn-primary btn-sm">Load into Email Form</button>
+            <a id="builder-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">Send via WhatsApp</a>
+            <button type="button" id="builder-copy-btn" class="btn btn-secondary btn-sm">Copy Brief</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="services-head">
+      <span class="eyebrow">{h.servicesEyebrow}</span>
+      <h3>{h.servicesTitle}</h3>
+      <p>{h.servicesDesc}</p>
+    </div>
+    <div class="services-grid">
+      {h.services.map((s) => (
+        <article class="card service-card">
+          <h4>{s.title}</h4>
+          <p>{s.body}</p>
+          <button type="button" class="btn btn-secondary btn-sm js-service-quote" data-service={s.quote}>Request a Quote</button>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

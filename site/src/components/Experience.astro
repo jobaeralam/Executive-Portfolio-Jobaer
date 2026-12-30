@@ -1,0 +1,35 @@
+---
+const { c } = Astro.props;
+const x = c.experience;
+---
+<section id="experience" class="section">
+  <div class="container">
+    <div class="section-row-head">
+      <div class="section-header" style="margin-bottom:0;">
+        <span class="eyebrow">{x.eyebrow}</span>
+        <h2 class="section-title">{x.title}</h2>
+        <p class="section-desc">{x.desc}</p>
+      </div>
+      <button type="button" id="toggle-all-exp-btn" class="btn btn-secondary btn-sm">Expand All Roles</button>
+    </div>
+
+    <div class="timeline" id="experience-timeline">
+      {x.roles.map((r) => (
+        <div class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <article class={`card exp-card${r.open ? ' expanded' : ''}`}>
+            <div class="exp-header">
+              <div>
+                <div class="exp-date">{r.date}</div>
+                <div class="exp-org">{r.org}</div>
+                <h3 class="exp-role">{r.role}</h3>
+              </div>
+              <button type="button" class="btn btn-subtle btn-sm js-exp-toggle" aria-expanded={r.open ? 'true' : 'false'}>{r.open ? 'Collapse Details' : 'Expand Details'}</button>
+            </div>
+            <div class="exp-body"><ul>{r.points.map((p) => <li set:html={p}></li>)}</ul></div>
+          </article>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

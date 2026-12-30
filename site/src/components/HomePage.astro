@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Expertise from './Expertise.astro';
+import Experience from './Experience.astro';
+import CaseStudies from './CaseStudies.astro';
+import Hire from './Hire.astro';
+import Tools from './Tools.astro';
+import Learning from './Learning.astro';
+import About from './About.astro';
+import Faq from './Faq.astro';
+import Contact from './Contact.astro';
+import Footer from './Footer.astro';
+import Modals from './Modals.astro';
+import { loadContent } from '../lib/content';
+import { siteEnv } from '../lib/env';
+
+const c = await loadContent(siteEnv());
+const { site, seo, expertise } = c;
+const sp = Object.fromEntries(c.learning.topics.map((t) => [t.key, t.url]));
+const data = {
+  PORTFOLIO_DATA: {
+    EMAIL_CONFIG: { contactEndpoint: '/api/contact', recipientEmail: site.email, whatsappNumber: site.whatsappNumber, outlookWebCompose: 'https://outlook.office.com/mail/deeplink/compose' },
+    SHOW_LEARNING_SECTION: site.showLearning,
+    LEARNING_ACCESS_OPEN: site.learningAccessOpen,
+    SHAREPOINT_LEARNING_LINKS: sp,
+    FREE_TOOLS_CATALOG: c.tools.items,
+    CASE_STUDIES: Object.fromEntries(c.caseStudies.items.map((k) => [k.id, { badge: k.badge, title: k.title, challenge: k.challenge, solution: k.solution, outcome: k.outcome }])),
+    INQUIRY_SUGGESTIONS: c.inquirySuggestions,
+    M365_CHECKLIST_TEXT: c.m365Checklist,
+  },
+  RESUME_DATA: c.resume,
+};
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person', name: site.name, jobTitle: site.tagline,
+  url: `https://${site.domain}`, email: site.email, image: { '@type': 'ImageObject', url: `https://${site.domain}/${c.about.photo}`, caption: site.name },
+  sameAs: [site.linkedin, site.github, site.upwork].filter(Boolean),
+  knowsAbout: expertise.skills.flatMap((s) => s.tags).slice(0, 12),
+};
+const h = seo.home;
+Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=600');
+---
+<Layout title={h.title} description={h.description} keywords={h.keywords} ogTitle={h.ogTitle} ogDescription={h.ogDescription} ogImage={h.ogImage} canonical={`https://${site.domain}/`} jsonLd={[person]} data={data}>
+  <div id="toast-live" class="toast-banner" role="status" aria-live="polite"></div>
+  <Header c={c} />
+  <main id="top">
+    <Hero c={c} />
+    <Expertise c={c} />
+    <Experience c={c} />
+    <CaseStudies c={c} />
+    <Hire c={c} />
+    <Tools c={c} />
+    <Learning c={c} />
+    <About c={c} />
+    <Faq c={c} />
+    <Contact c={c} />
+  </main>
+  <Footer c={c} />
+  <Modals c={c} />
+</Layout>

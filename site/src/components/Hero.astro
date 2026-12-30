@@ -1,0 +1,84 @@
+---
+import icons from '../content/icons.json';
+import { waLink } from '../lib/util';
+const { c } = Astro.props;
+const { hero, site } = c;
+const wa = waLink(site.whatsappNumber, site.whatsappMessage);
+---
+<section class="hero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-layout">
+      <div>
+        <div class="status-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          {hero.status}
+        </div>
+
+        <h1 class="hero-title">
+          {hero.nameLine}
+          <span class="hero-gradient">
+            {hero.titles.map((t) => <span class="hero-title-line">{t}</span>)}
+          </span>
+        </h1>
+
+        <p class="hero-lead" set:html={hero.lead}></p>
+
+        <ul class="hero-engage" aria-label="Available for">
+          {hero.engage.map((e) => <li>{e}</li>)}
+        </ul>
+
+        <div class="hero-cta-group">
+          <a href={site.resumePdf} target="_blank" rel="noopener" class="btn btn-primary">
+            <Fragment set:html={icons.heroDownload} />
+            {hero.primaryCta}
+          </a>
+          <a href="/contact" class="btn btn-emerald js-nav-link" data-section="contact">{hero.contactCta}</a>
+          <a href={wa} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Chat on WhatsApp</a>
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn Profile</a>
+        </div>
+      </div>
+
+      <aside class="timezone-card" aria-label="Live Global Availability">
+        <div class="tz-header">
+          <div class="tz-title-wrap">
+            <div class="tz-icon-box"><Fragment set:html={icons.globe} /></div>
+            <div>
+              <div class="tz-heading">Global Availability</div>
+              <div class="tz-sub">Overlap with your working hours</div>
+            </div>
+          </div>
+          <span id="us-overlap-badge" class="overlap-status">Checking...</span>
+        </div>
+
+        <div class="tz-rows">
+          <div class="tz-row">
+            <div><div class="tz-zone-name">US Eastern (ET)</div><div class="tz-zone-city">New York / Toronto</div></div>
+            <div style="text-align:right;"><div id="clock-et" class="tz-time">--:--:--</div><div id="date-et" class="tz-date">---</div></div>
+          </div>
+          <div class="tz-row">
+            <div><div class="tz-zone-name">Central European (CET)</div><div class="tz-zone-city">Berlin / Amsterdam / Paris</div></div>
+            <div style="text-align:right;"><div id="clock-eu" class="tz-time">--:--:--</div><div id="date-eu" class="tz-date">---</div></div>
+          </div>
+          <div class="tz-row highlight">
+            <div><div class="tz-zone-name">My Local Time ({site.timezone.label})</div><div class="tz-zone-city">{site.name} ({site.timezone.offset})</div></div>
+            <div style="text-align:right;"><div id="clock-dhaka" class="tz-time">--:--:--</div><div id="date-dhaka" class="tz-date">---</div></div>
+          </div>
+          <div class="tz-footer">
+            <div class="tz-email-display">
+              <Fragment set:html={icons.mail.replace('<svg ', '<svg style="color:var(--accent-sky); flex-shrink:0;" ')} />
+              <span>{site.email}</span>
+            </div>
+            <button type="button" id="hero-copy-email-btn" class="btn btn-secondary btn-sm">Copy</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="metrics-strip">
+      {hero.metrics.map((m) => (
+        <div class="metric-card"><div class="metric-value">{m.value}</div><div class="metric-label">{m.label}</div></div>
+      ))}
+    </div>
+  </div>
+</section>

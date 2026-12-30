@@ -1,0 +1,126 @@
+---
+import icons from '../content/icons.json';
+import { waLink } from '../lib/util';
+const { c } = Astro.props;
+const ct = c.contact, s = c.site;
+const wa = waLink(s.whatsappNumber, s.whatsappMessage);
+const mailto = `mailto:${s.email}?subject=${encodeURIComponent('Portfolio Inquiry for ' + s.name)}`;
+const linkedinShort = s.linkedin.replace(/^https?:\/\/(www\.)?/, '');
+const tones = ['', 'background:var(--badge-emerald-bg); color:var(--badge-emerald-text);', 'background:var(--badge-indigo-bg); color:var(--badge-indigo-text);'];
+---
+<section id="contact" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">{ct.eyebrow}</span>
+      <h2 class="section-title">{ct.title}</h2>
+      <p class="section-desc">{ct.desc}</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info-col">
+        <div class="card contact-card">
+          <div class="contact-icon-wrap" set:html={icons.contact[0]}></div>
+          <div style="flex:1; min-width:0;">
+            <div class="cert-meta">{ct.cards[0]?.meta}</div>
+            <div style="font-weight:700; font-size:0.9375rem; margin-top:2px;">{s.email}</div>
+            <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" id="contact-copy-email-btn" class="btn btn-secondary btn-sm">Copy Email</button>
+              <a href={mailto} class="btn btn-subtle btn-sm">Open Mail App</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card contact-card">
+          <div class="contact-icon-wrap" style={tones[1]} set:html={icons.contact[1]}></div>
+          <div>
+            <div class="cert-meta">{ct.cards[1]?.meta}</div>
+            <div style="font-weight:700; font-size:0.9375rem; margin-top:2px;">{s.whatsappDisplay}</div>
+            <div style="margin-top:8px;"><a href={wa} target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">Message on WhatsApp</a></div>
+          </div>
+        </div>
+
+        <div class="card contact-card">
+          <div class="contact-icon-wrap" style={tones[2]} set:html={icons.contact[2]}></div>
+          <div>
+            <div class="cert-meta">{ct.cards[2]?.meta}</div>
+            <div style="font-weight:700; font-size:0.9375rem; margin-top:2px;">{linkedinShort}</div>
+            <div style="margin-top:8px;"><a href={s.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Connect on LinkedIn</a></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cert-meta" style="margin-bottom:6px;">{ct.platformsTitle}</div>
+          <div class="platforms-grid">
+            {ct.platforms.map((p) => (
+              <button type="button" class="platform-card js-platform-btn" data-platform={p.name}>
+                <strong>{p.title}</strong><span>{p.subtitle}&nbsp;&rarr;</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="card contact-form-card">
+        <h3 style="margin:0 0 6px; font-size:1.125rem;">{ct.formTitle}</h3>
+        <p style="margin:0 0 16px; font-size:0.875rem; color:var(--text-secondary);">{ct.formIntro}</p>
+
+        <form id="contact-form" novalidate>
+          <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="contact-website">Leave this field empty</label><input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" /></div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="contact-name" class="field-label">Your Name *</label>
+              <input type="text" id="contact-name" name="name" class="form-control" placeholder="e.g., Sarah Jenkins" required />
+            </div>
+            <div class="form-group">
+              <label for="contact-email" class="field-label">Work Email *</label>
+              <input type="email" id="contact-email" name="email" class="form-control" placeholder="sarah@company.com" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="contact-org" class="field-label">Company / Organization</label>
+              <input type="text" id="contact-org" name="organization" class="form-control" placeholder="Company or Recruiting Firm" />
+            </div>
+            <div class="form-group">
+              <label for="contact-type" class="field-label">Inquiry Type *</label>
+              <select id="contact-type" name="inquiry_type" class="form-control">
+                {ct.inquiryTypes.map((o) => <option value={o.value}>{o.label}</option>)}
+              </select>
+            </div>
+          </div>
+
+          <div class="prompt-helper-box">
+            <div class="prompt-helper-head">
+              <span>Suggested Prompts (Click to Fill Message)</span>
+              <button type="button" id="toggle-checklist-btn" class="link-btn">+ Insert 8-Point M365 Audit Checklist</button>
+            </div>
+            <div id="prompt-chips-wrap" class="prompt-chips"></div>
+          </div>
+
+          <div class="form-group form-group-grow">
+            <label for="contact-details" class="field-label">Project Scope, Role Details &amp; Timeline *</label>
+            <textarea id="contact-details" name="message" class="form-control" rows="5" placeholder="Describe your role, project goals, environment size, or preferred interview time..." required></textarea>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+            <span id="contact-delivery-note" style="font-size:0.8125rem; color:var(--text-muted);">Delivered directly to {s.email} &bull; You get an automatic confirmation email</span>
+            <button type="submit" id="contact-submit-btn" class="btn btn-primary">Send Email Inquiry</button>
+          </div>
+
+          <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+
+          <div id="fallback-delivery-box" class="fallback-box">
+            <div style="font-size:0.8125rem; font-weight:700; color:var(--text-primary);">Send Immediately via Your Preferred Mail Client (Pre-Filled):</div>
+            <div class="fallback-actions">
+              <a id="fallback-outlook-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open in Outlook Web</a>
+              <a id="fallback-gmail-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open in Gmail Web</a>
+              <a id="fallback-mailto-link" href="#" class="btn btn-secondary btn-sm">Open Default Mail App</a>
+              <button type="button" id="fallback-copy-all-btn" class="btn btn-emerald btn-sm">Copy Email &amp; Message</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

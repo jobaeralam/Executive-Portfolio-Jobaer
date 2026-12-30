@@ -1,0 +1,35 @@
+---
+const { c } = Astro.props;
+const x = c.caseStudies;
+---
+<section id="case-studies" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">{x.eyebrow}</span>
+      <h2 class="section-title">{x.title}</h2>
+      <p class="section-desc">{x.desc}</p>
+    </div>
+
+    <div class="filter-tabs" id="case-filter-tabs" role="group" aria-label="Filter Case Studies">
+      {x.filters.map((f, i) => (
+        <button type="button" class={`filter-tab${i === 0 ? ' active' : ''}`} aria-pressed={i === 0 ? 'true' : 'false'} data-case-filter={f.id}>{f.label}</button>
+      ))}
+    </div>
+
+    <div class="cases-grid" id="cases-grid">
+      {x.items.map((k) => (
+        <article class="card case-card" data-category={k.category}>
+          <div>
+            <div class="case-top"><span class="case-badge">{k.badge}</span><span class="case-metric">{k.metric}</span></div>
+            <h3 class="case-title">{k.title}</h3>
+            <p class="case-summary">{k.summary}</p>
+          </div>
+          <div>
+            <div class="tag-list" style="margin-bottom:14px;">{k.tags.map((t) => <span class="tag">{t}</span>)}</div>
+            <button type="button" class="btn btn-secondary btn-sm js-open-case" data-case-id={k.id} style="width:100%;">View Architecture &amp; Impact</button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

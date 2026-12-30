@@ -1,0 +1,90 @@
+---
+import icons from '../content/icons.json';
+const { c } = Astro.props;
+---
+<!-- Case Study Modal -->
+<div id="case-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="case-modal-title">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div><span id="case-modal-badge" class="case-badge">Architecture Case Study</span><h3 id="case-modal-title" style="margin:8px 0 0; font-size:1.125rem;"></h3></div>
+      <button type="button" class="icon-btn js-close-modal" data-modal="case-modal" aria-label="Close Case Study Modal" set:html={icons.close}></button>
+    </div>
+    <div class="modal-body" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="card" style="background:var(--bg-surface-alt);"><div class="field-label" style="color:var(--accent-sky);">Business &amp; Security Challenge</div><p id="case-modal-challenge" style="margin:0; font-size:0.875rem; color:var(--text-secondary);"></p></div>
+      <div class="card" style="background:var(--bg-surface-alt);"><div class="field-label" style="color:var(--accent-sky);">Solution Architecture &amp; Implementation</div><ul id="case-modal-solution" style="margin:0; padding-left:18px; font-size:0.875rem; color:var(--text-primary);"></ul></div>
+      <div class="card" style="background:var(--badge-emerald-bg); border-color:rgba(16,185,129,0.3);"><div class="field-label" style="color:var(--badge-emerald-text);">Measurable Outcome</div><p id="case-modal-outcome" style="margin:0; font-size:0.875rem; font-weight:600; color:var(--text-primary);"></p></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary js-close-modal" data-modal="case-modal">Close</button>
+      <button type="button" id="case-modal-inquire-btn" class="btn btn-primary">Discuss Similar Architecture</button>
+    </div>
+  </div>
+</div>
+
+<!-- Free Tool Details / SHA-256 Modal -->
+<div id="tool-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="tool-modal-title">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div>
+        <div class="tool-badges"><span id="tool-modal-cat" class="case-badge"></span><span class="tool-free-pill">FREE</span><span id="tool-modal-ver" class="tool-ver-pill"></span></div>
+        <h3 id="tool-modal-title" style="margin:8px 0 0; font-size:1.125rem;"></h3>
+      </div>
+      <button type="button" class="icon-btn js-close-modal" data-modal="tool-modal" aria-label="Close Tool Details" set:html={icons.close}></button>
+    </div>
+    <div class="modal-body" style="display:flex; flex-direction:column; gap:14px;">
+      <p id="tool-modal-desc" style="margin:0; font-size:0.875rem; color:var(--text-secondary);"></p>
+      <div class="card" style="background:var(--bg-surface-alt);"><div class="field-label" style="color:var(--accent-sky);">Key Features &amp; Capabilities</div><ul id="tool-modal-features" style="margin:0; padding-left:18px; font-size:0.875rem; color:var(--text-primary);"></ul></div>
+      <div class="form-row-2">
+        <div class="card" style="background:var(--bg-surface-alt);"><div class="field-label">System Requirements</div><div id="tool-modal-req" style="font-size:0.875rem; font-weight:600;"></div></div>
+        <div class="card" style="background:var(--bg-surface-alt);"><div class="field-label">Package &amp; License</div><div id="tool-modal-pkg" style="font-size:0.875rem; font-weight:600;"></div></div>
+      </div>
+      <div class="card" style="background:var(--bg-surface-alt);"><div class="field-label">Quick Start Usage</div><code id="tool-modal-usage" class="sha-code"></code></div>
+      <div class="card" style="background:var(--bg-surface-alt);">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;"><span class="field-label" style="margin:0;">SHA-256 Verification Checksum</span><button type="button" id="tool-modal-copy-sha" class="btn btn-secondary btn-sm">Copy SHA-256</button></div>
+        <code id="tool-modal-sha" class="sha-code"></code>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary js-close-modal" data-modal="tool-modal">Close</button>
+      <button type="button" id="tool-modal-custom-btn" class="btn btn-subtle">Request Custom Version</button>
+      <button type="button" id="tool-modal-download-btn" class="btn btn-emerald">Download Free</button>
+    </div>
+  </div>
+</div>
+
+<!-- Save Location Fallback Modal -->
+<div id="save-location-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="save-loc-title">
+  <div class="modal-dialog" style="max-width:480px;">
+    <div class="modal-header">
+      <div><span class="case-badge">Choose Save Location</span><h3 id="save-loc-title" style="margin:8px 0 0; font-size:1.125rem;">Save Package</h3></div>
+      <button type="button" class="icon-btn js-close-modal" data-modal="save-location-modal" aria-label="Close Save Dialog" set:html={icons.close}></button>
+    </div>
+    <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
+      <p style="margin:0; font-size:0.875rem; color:var(--text-secondary);">To choose a custom folder in this browser mode, right-click <strong id="save-loc-filename" style="color:var(--accent-sky);"></strong> below and select <strong>"Save link as..."</strong>, or click below to download:</p>
+      <div class="card" style="background:var(--bg-surface-alt); text-align:center; padding:16px;"><a id="save-loc-direct-link" href="#" download="" class="btn btn-emerald" style="width:100%; text-decoration:none;">Right-Click &rarr; "Save link as..." (or Click to Download)</a></div>
+    </div>
+    <div class="modal-footer"><button type="button" class="btn btn-secondary js-close-modal" data-modal="save-location-modal">Cancel</button></div>
+  </div>
+</div>
+
+<!-- Resume Modal -->
+<div id="resume-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-header no-print">
+      <div><span class="case-badge">Resume &bull; USA, Canada &amp; EU</span><h3 id="resume-modal-title" style="margin:8px 0 0; font-size:1.125rem;">{c.site.name} — Resume</h3></div>
+      <button type="button" class="icon-btn js-close-modal" data-modal="resume-modal" aria-label="Close Resume Modal" set:html={icons.close}></button>
+    </div>
+    <div class="modal-body" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="no-print" style="display:flex; flex-wrap:wrap; gap:8px;">
+        <a href={c.site.resumePdf} download id="resume-dl-pdf-btn" class="btn btn-primary btn-sm">Download PDF</a>
+        <button type="button" id="resume-print-btn" class="btn btn-secondary btn-sm">Print</button>
+        <button type="button" id="resume-dl-doc-btn" class="btn btn-secondary btn-sm">Download Word (.doc)</button>
+        <button type="button" id="resume-dl-html-btn" class="btn btn-emerald btn-sm">Download Web Page (.html)</button>
+        <button type="button" id="resume-dl-txt-btn" class="btn btn-secondary btn-sm">Download Plain-Text ATS (.txt)</button>
+        <button type="button" id="resume-copy-btn" class="btn btn-secondary btn-sm">Copy Full ATS Text</button>
+      </div>
+      <div id="printable-resume-area"></div>
+    </div>
+    <div class="modal-footer no-print"><button type="button" class="btn btn-secondary js-close-modal" data-modal="resume-modal">Close</button></div>
+  </div>
+</div>

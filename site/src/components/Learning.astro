@@ -1,0 +1,35 @@
+---
+import icons from '../content/icons.json';
+const { c } = Astro.props;
+const l = c.learning;
+---
+<section id="learning" class="section">
+  <div class="container">
+    <div class="section-row-head">
+      <div class="section-header" style="margin-bottom:0;">
+        <span class="eyebrow">{l.eyebrow}</span>
+        <h2 class="section-title">{l.title}</h2>
+        <p class="section-desc">{l.desc}</p>
+      </div>
+      <span class="overlap-status" id="learning-status">{l.status}</span>
+    </div>
+
+    <div class="learning-topics-grid">
+      {l.topics.map((t, i) => (
+        <article class={`card learning-card tone-${t.tone}`}>
+          <div class="learning-card-head">
+            <div class="tz-icon-box" set:html={icons.learning[i % icons.learning.length]}></div>
+            <h3>{t.title}</h3>
+          </div>
+          <p>{t.body}</p>
+          <ul class="learning-list">{t.bullets.map((b) => <li>{b}</li>)}</ul>
+          <div class="learning-actions">
+            <button type="button" class="btn btn-secondary btn-sm js-learning-request" data-topic={t.topic} data-inquiry={t.inquiry}>Request Access</button>
+            <a href={t.url} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm js-learning-open" data-sharepoint-topic={t.key} hidden>Open Library &nearr;</a>
+            <a href={t.url} target="_blank" rel="noopener noreferrer" class="learning-signin" data-sharepoint-topic={t.key}>Already invited? Sign in to SharePoint &nearr;</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,90 @@
+---
+import icons from '../content/icons.json';
+import brand from '../content/brand.svg.txt?raw';
+import { waLink } from '../lib/util';
+const { c } = Astro.props;
+const { site, navigation: nav } = c;
+const wa = waLink(site.whatsappNumber, site.whatsappMessage);
+---
+<header class="site-header no-print">
+  <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
+  <div class="container header-inner">
+    <a href="/" class="brand js-nav-link" data-section="top" aria-label={`${site.name} Home`}>
+      <div class="brand-badge" set:html={brand}></div>
+      <div>
+        <div class="brand-name">{site.name}</div>
+        <div class="brand-domain">{site.domain}</div>
+      </div>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary Navigation">
+      {nav.links.map((l) => (
+        <>
+          <a href={`/${l.href}`} class="js-nav-link" data-section={l.href}>{l.label}</a>
+          {l.href === nav.toolsMenu.after && (
+            <div class="nav-dropdown" id="nav-tools-dropdown">
+              <button type="button" class="nav-dropdown-trigger" data-nav-parent="tools" aria-haspopup="true" aria-expanded="false" aria-controls="nav-tools-menu">
+                <span>{nav.toolsMenu.label}</span>
+                <Fragment set:html={icons.chevron} />
+              </button>
+              <div id="nav-tools-menu" class="nav-dropdown-menu" role="menu" aria-label={`${nav.toolsMenu.label} submenu`}>
+                <a href={site.careerMatchUrl} target="_blank" rel="noopener noreferrer" class="nav-dropdown-item" role="menuitem">
+                  <span>{nav.toolsMenu.careerLabel}</span>
+                  <Fragment set:html={icons.ext} />
+                </a>
+                <a href="/tools" class="nav-dropdown-item js-nav-link" data-section="tools" role="menuitem">
+                  <span>{nav.toolsMenu.toolsLabel}</span>
+                </a>
+              </div>
+            </div>
+          )}
+        </>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Toggle color theme" title="Switch Dark / Light Theme">
+        <Fragment set:html={icons.sun} />
+        <Fragment set:html={icons.moon} />
+      </button>
+      <button type="button" class="btn btn-primary header-resume-btn js-open-resume">
+        <Fragment set:html={icons.download} />
+        {nav.resumeButton}
+      </button>
+      <button type="button" id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+        <Fragment set:html={icons.menu} />
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-drawer" class="mobile-drawer">
+    <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+      {nav.links.map((l) => (
+        <>
+          <a href={`/${l.href}`} class="js-mobile-link js-nav-link" data-section={l.href}>{l.mobileLabel}</a>
+          {l.href === nav.toolsMenu.after && (
+            <div class="mobile-nav-dropdown">
+              <button type="button" class="mobile-nav-dropdown-trigger" data-nav-parent="tools" aria-expanded="false" aria-controls="mobile-tools-submenu">
+                <span>{nav.toolsMenu.label}</span>
+                <Fragment set:html={icons.chevron} />
+              </button>
+              <div id="mobile-tools-submenu" class="mobile-nav-submenu" hidden>
+                <a href={site.careerMatchUrl} target="_blank" rel="noopener noreferrer" class="mobile-nav-subitem js-close-mobile-drawer">
+                  <span>{nav.toolsMenu.careerLabel}</span>
+                  <Fragment set:html={icons.ext} />
+                </a>
+                <a href="/tools" class="mobile-nav-subitem js-mobile-link js-nav-link" data-section="tools">
+                  <span>{nav.toolsMenu.toolsLabel}</span>
+                </a>
+              </div>
+            </div>
+          )}
+        </>
+      ))}
+    </nav>
+    <div class="mobile-drawer-actions">
+      <button type="button" class="btn btn-primary js-open-resume">{nav.resumeButton}</button>
+      <a href={wa} target="_blank" rel="noopener noreferrer" class="btn btn-emerald">Chat on WhatsApp</a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,23 @@
+---
+const { c } = Astro.props;
+const f = c.faq;
+---
+<section id="faq" class="section">
+  <div class="container">
+    <div class="section-header center">
+      <span class="eyebrow">{f.eyebrow}</span>
+      <h2 class="section-title">{f.title}</h2>
+      <p class="section-desc">{f.desc}</p>
+    </div>
+    <div class="faq-list" id="faq-list">
+      {f.items.map((q) => (
+        <div class={`faq-item${q.open ? ' open' : ''}`}>
+          <button type="button" class="faq-q" aria-expanded={q.open ? 'true' : 'false'}>
+            <span>{q.q}</span><span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a" set:html={q.a}></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

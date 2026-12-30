@@ -1,0 +1,51 @@
+---
+import '../styles/styles.css';
+import { inlineJson } from '../lib/util';
+
+interface Props {
+  title: string; description: string; canonical: string; ogImage: string;
+  ogTitle?: string; ogDescription?: string; keywords?: string; ogType?: string;
+  jsonLd?: unknown[]; theme?: 'dark' | 'light'; data?: Record<string, unknown>; scripts?: boolean;
+}
+const { title, description, canonical, ogImage, ogTitle, ogDescription, keywords, ogType = 'website', jsonLd = [], theme = 'dark', data, scripts = true } = Astro.props;
+const abs = (p: string) => (p.startsWith('http') ? p : `https://www.jobaeralam.com/${p.replace(/^\//, '')}`);
+---
+<!doctype html>
+<html lang="en" data-theme={theme}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {keywords && <meta name="keywords" content={keywords} />}
+    <meta name="author" content="S M Jobaer Alam" />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={ogTitle ?? title} />
+    <meta property="og:description" content={ogDescription ?? description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={abs(ogImage)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="S M Jobaer Alam" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle ?? title} />
+    <meta name="twitter:image" content={abs(ogImage)} />
+    <meta name="theme-color" content="#070D19" />
+
+    <script is:inline>try{var t=localStorage.getItem('jobaer_theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    {jsonLd.map((j) => <script type="application/ld+json" set:html={inlineJson(j)} />)}
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+    {data && <script is:inline set:html={Object.entries(data).map(([k, v]) => `window.${k}=${inlineJson(v)};`).join('')} />}
+    {scripts && <script>import '../scripts/resume.js'; import '../scripts/app.js';</script>}
+  </body>
+</html>
