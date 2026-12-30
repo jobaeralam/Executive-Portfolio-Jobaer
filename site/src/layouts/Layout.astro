@@ -39,6 +39,7 @@ const abs = (p: string) => (p.startsWith('http') ? p : `https://www.jobaeralam.c
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     {jsonLd.map((j) => <script type="application/ld+json" set:html={inlineJson(j)} />)}
     <slot name="head" />

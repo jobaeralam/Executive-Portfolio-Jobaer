@@ -1,0 +1,21 @@
+{
+  "name": "S M Jobaer Alam",
+  "short_name": "Jobaer Alam",
+  "description": "Microsoft 365, Azure and Security expert",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#070D19",
+  "theme_color": "#070D19",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

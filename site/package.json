@@ -6,7 +6,6 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "seed:extract": "node scripts/extract-seed.mjs",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "node scripts/seed-db.mjs",
@@ -23,7 +22,6 @@
     "@types/node": "^26.6.12",
     "drizzle-kit": "^0.31.11",
     "esbuild": "^0.28.2",
-    "linkedom": "^0.18.15",
     "typescript": "^7.1.2"
   }
 }

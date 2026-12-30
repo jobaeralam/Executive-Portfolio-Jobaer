@@ -115,8 +115,8 @@ button, input, select, textarea { font-family: inherit; }
 .btn:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-sky); outline-offset: 2px; }
 .btn-primary { background: linear-gradient(135deg, #2563EB, #0284C7); color: #FFFFFF; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28); }
 .btn-primary:hover { background: linear-gradient(135deg, #1D4ED8, #0369A1); box-shadow: 0 10px 24px rgba(37, 99, 235, 0.38); }
-.btn-emerald { background: var(--accent-emerald); color: #FFFFFF; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25); }
-.btn-emerald:hover { background: var(--accent-emerald-hover); }
+.btn-emerald { background: #047857; color: #FFFFFF; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25); }
+.btn-emerald:hover { background: #065F46; }
 .btn-secondary { background: var(--bg-surface); color: var(--text-primary); border-color: var(--border-subtle); }
 .btn-secondary:hover { border-color: var(--accent-sky); background: var(--bg-elevated); }
 .btn-subtle { background: var(--badge-blue-bg); color: var(--badge-blue-text); border-color: rgba(56, 189, 248, 0.25); }

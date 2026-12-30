@@ -31,6 +31,7 @@ const data = {
   },
   RESUME_DATA: c.resume,
 };
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: `https://${site.domain}/`, inLanguage: 'en', publisher: { '@type': 'Person', name: site.name } };
 const person = {
   '@context': 'https://schema.org', '@type': 'Person', name: site.name, jobTitle: site.tagline,
   url: `https://${site.domain}`, email: site.email, image: { '@type': 'ImageObject', url: `https://${site.domain}/${c.about.photo}`, caption: site.name },
@@ -39,7 +40,7 @@ const person = {
 };
 const h = seo.home;
 ---
-<Layout title={h.title} description={h.description} keywords={h.keywords} ogTitle={h.ogTitle} ogDescription={h.ogDescription} ogImage={h.ogImage} canonical={`https://${site.domain}/`} jsonLd={[person]} data={data}>
+<Layout title={h.title} description={h.description} keywords={h.keywords} ogTitle={h.ogTitle} ogDescription={h.ogDescription} ogImage={h.ogImage} canonical={`https://${site.domain}/`} jsonLd={[person, website]} data={data}>
   <div id="toast-live" class="toast-banner" role="status" aria-live="polite"></div>
   <Header c={c} />
   <main id="top">

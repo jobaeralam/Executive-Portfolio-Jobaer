@@ -1,9 +1,12 @@
 {
   "trailingSlash": "never",
   "routes": [
+    { "route": "/admin/login", "allowedRoles": ["anonymous", "authenticated"] },
     { "route": "/admin", "allowedRoles": ["authenticated"] },
     { "route": "/admin/*", "allowedRoles": ["authenticated"] },
     { "route": "/api/admin/*", "allowedRoles": ["authenticated"] },
+    { "route": "/index", "redirect": "/", "statusCode": 301 },
+    { "route": "/index.html", "redirect": "/", "statusCode": 301 },
     { "route": "/.auth/login/aad", "statusCode": 404 },
     { "route": "/.auth/login/twitter", "statusCode": 404 },
     { "route": "/.auth/login/google", "statusCode": 404 },

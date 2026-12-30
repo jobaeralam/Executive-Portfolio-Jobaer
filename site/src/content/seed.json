@@ -119,7 +119,7 @@
     "certs": [
       {
         "badge": "EX",
-        "color": "#059669",
+        "color": "#047857",
         "meta": "Microsoft Certified • 2026",
         "name": "Cybersecurity Architect Expert",
         "code": "SC-300, SC-200, SC-100 • Zero Trust & SecOps"
@@ -140,21 +140,21 @@
       },
       {
         "badge": "AWS",
-        "color": "#D97706",
+        "color": "#B45309",
         "meta": "Amazon Web Services • 2026",
         "name": "AWS Certified Solutions Architect",
         "code": "Multi-Cloud Architecture & FinOps"
       },
       {
         "badge": "AZ",
-        "color": "#0284C7",
+        "color": "#0369A1",
         "meta": "Microsoft Certified • 2025",
         "name": "Azure Administrator Associate",
         "code": "Exam AZ-104 • Compute, Network & Storage"
       },
       {
         "badge": "WS",
-        "color": "#0D9488",
+        "color": "#0F766E",
         "meta": "Microsoft Certified • 2025",
         "name": "Windows Server Hybrid Administrator",
         "code": "AZ-800 & AZ-801 • Hybrid Cloud & AD"
