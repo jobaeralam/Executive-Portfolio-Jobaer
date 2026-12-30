@@ -1106,6 +1106,7 @@
             <p style="margin:0 0 16px; font-size:0.875rem; color:var(--text-secondary);">Select an inquiry type below and click a suggested prompt to pre-fill your message in seconds.</p>
 
             <form id="contact-form" novalidate>
+              <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="contact-website">Leave this field empty</label><input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" /></div>
               <div class="form-row-2">
                 <div class="form-group">
                   <label for="contact-name" class="field-label">Your Name *</label>
@@ -1149,7 +1150,7 @@
               </div>
 
               <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
-                <span id="contact-delivery-note" style="font-size:0.8125rem; color:var(--text-muted);">Delivered directly to hello@jobaeralam.com &bull; Zero spam</span>
+                <span id="contact-delivery-note" style="font-size:0.8125rem; color:var(--text-muted);">Delivered directly to hello@jobaeralam.com &bull; You get an automatic confirmation email</span>
                 <button type="submit" id="contact-submit-btn" class="btn btn-primary">Send Email Inquiry</button>
               </div>
 

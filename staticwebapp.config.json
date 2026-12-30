@@ -13,6 +13,7 @@
     { "route": "/faq", "rewrite": "/index.html" },
     { "route": "/contact", "rewrite": "/index.html" }
   ],
+  "platform": { "apiRuntime": "node:20" },
   "responseOverrides": {
     "404": { "rewrite": "/404.html" }
   },

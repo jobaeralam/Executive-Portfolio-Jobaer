@@ -7,7 +7,7 @@
 
   window.PORTFOLIO_DATA = {
     EMAIL_CONFIG: {
-      web3formsAccessKey: 'YOUR_WEB3FORMS_ACCESS_KEY',
+      contactEndpoint: '/api/contact',
       recipientEmail: 'hello@jobaeralam.com',
       outlookWebCompose: 'https://outlook.office.com/mail/deeplink/compose'
     },

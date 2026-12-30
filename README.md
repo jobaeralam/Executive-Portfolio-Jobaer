@@ -41,3 +41,14 @@ After saving a new `downloads/S_M_Jobaer_Alam_Resume.pdf`, update the copy used 
 $b = [Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD/downloads/S_M_Jobaer_Alam_Resume.pdf"))
 Set-Content js/resume-pdf.js "window.RESUME_PDF_BASE64 = '$b';"
 ```
+
+## Contact form and automatic thank-you email (Resend)
+The form posts to `/api/contact` (Azure Functions in `api/`, deployed with the site). It emails the inquiry to `hello@jobaeralam.com` (Reply-To is the visitor) and sends the visitor an automatic thank-you, both through [Resend](https://resend.com).
+
+One-time setup:
+1. In Resend, add and verify the domain `jobaeralam.com` (add the DNS records Resend shows; they do not replace your existing Microsoft 365 MX or SPF records).
+2. Create a Resend API key with "Sending access".
+3. In the Azure portal open the Static Web App, then Settings, Environment variables, and add `RESEND_API_KEY` with that key. Never put the key in the repo.
+4. Optional settings: `CONTACT_TO` (default `hello@jobaeralam.com`), `CONTACT_FROM` (default `S M Jobaer Alam <hello@jobaeralam.com>`), `CONTACT_NOTIFY_FROM` (default `Portfolio Contact <contact@jobaeralam.com>`).
+
+Until the key is set, the form shows the pre-filled mail buttons instead of sending.

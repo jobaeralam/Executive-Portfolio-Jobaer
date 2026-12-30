@@ -1150,9 +1150,10 @@
       });
     }
 
-    var accessKey = EMAIL_CONFIG.web3formsAccessKey || '';
-    if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
-      // Without a delivery key the form prepares an email instead of sending it, so say so.
+    var CONTACT_ENDPOINT = EMAIL_CONFIG.contactEndpoint || '/api/contact';
+    var isLocalFile = window.location.protocol === 'file:';
+    if (isLocalFile) {
+      // A local file has no server behind it, so the form can only prepare an email.
       if (submitBtn) submitBtn.textContent = 'Prepare Email';
       var note = document.getElementById('contact-delivery-note');
       if (note) note.textContent = 'Creates a ready-to-send email to hello@jobaeralam.com';
@@ -1253,10 +1254,7 @@
 
       updateFallbackLinks(subject, fullBody);
 
-      var key = EMAIL_CONFIG.web3formsAccessKey || '';
-      var isLocalOrUnconfigured = (window.location.protocol === 'file:') || !key || key === 'YOUR_WEB3FORMS_ACCESS_KEY';
-
-      if (isLocalOrUnconfigured) {
+      if (isLocalFile) {
         if (feedback) {
           feedback.className = 'form-feedback success';
           feedback.textContent = 'Your inquiry is formatted and ready below! Choose Outlook Web, Gmail Web, your Mail App, or Copy to send directly to hello@jobaeralam.com.';
@@ -1269,36 +1267,42 @@
         submitBtn.textContent = 'Sending...';
       }
 
-      fetch('https://api.web3forms.com/submit', {
+      var hp = document.getElementById('contact-website');
+      fetch(CONTACT_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          access_key: key,
-          subject: subject,
-          from_name: name,
+          name: name,
           email: email,
           organization: org,
           inquiry_type: inqType,
-          message: message
+          message: message,
+          website: hp ? hp.value : ''
         })
       }).then(function (res) {
-        return res.json();
-      }).then(function (json) {
-        if (json && json.success) {
+        return res.json().catch(function () { return {}; }).then(function (json) {
+          return { status: res.status, json: json };
+        });
+      }).then(function (r) {
+        if (r.json && r.json.ok) {
           if (feedback) {
             feedback.className = 'form-feedback success';
-            feedback.textContent = 'Thank you, ' + name + '! Your message has been delivered directly to hello@jobaeralam.com.';
+            feedback.textContent = 'Thank you, ' + name + '! Your message has been delivered to hello@jobaeralam.com' + (r.json.autoReply === false ? '.' : ', and a confirmation email is on its way to ' + email + '.');
           }
           form.reset();
           renderPromptChips();
           if (fallbackBox) fallbackBox.classList.remove('show');
-        } else {
-          throw new Error('Submission failed');
+          return;
         }
-      }).catch(function () {
+        var err = new Error('Submission failed');
+        err.status = r.status;
+        throw err;
+      }).catch(function (err) {
         if (feedback) {
           feedback.className = 'form-feedback error';
-          feedback.textContent = 'Direct API delivery unavailable — use any of the pre-filled mail buttons below to send immediately.';
+          feedback.textContent = (err && err.status === 429)
+            ? 'Too many messages in a short time. Please wait a few minutes, or use any of the pre-filled mail buttons below.'
+            : 'Direct delivery is unavailable right now. Use any of the pre-filled mail buttons below to send immediately.';
         }
       }).finally(function () {
         if (submitBtn) {
