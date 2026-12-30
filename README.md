@@ -49,6 +49,6 @@ One-time setup:
 1. In Resend, add and verify the domain `jobaeralam.com` (add the DNS records Resend shows; they do not replace your existing Microsoft 365 MX or SPF records).
 2. Create a Resend API key with "Sending access".
 3. In the Azure portal open the Static Web App, then Settings, Environment variables, and add `RESEND_API_KEY` with that key. Never put the key in the repo.
-4. Optional settings: `CONTACT_TO` (default `hello@jobaeralam.com`), `CONTACT_FROM` (default `S M Jobaer Alam <hello@jobaeralam.com>`), `CONTACT_NOTIFY_FROM` (default `Portfolio Contact <contact@jobaeralam.com>`).
+4. Optional settings: `CONTACT_TO` (default `hello@jobaeralam.com`), `CONTACT_FROM` (default `S M Jobaer Alam <hello@jobaeralam.com>`), `CONTACT_NOTIFY_FROM` (default `S M Jobaer Alam <hello@jobaeralam.com>`).
 
 Until the key is set, the form shows the pre-filled mail buttons instead of sending.

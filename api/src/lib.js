@@ -59,7 +59,7 @@ function getConfig(env) {
     apiKey: env.RESEND_API_KEY || '',
     to: env.CONTACT_TO || 'hello@jobaeralam.com',
     replyFrom: env.CONTACT_FROM || 'S M Jobaer Alam <hello@jobaeralam.com>',
-    notifyFrom: env.CONTACT_NOTIFY_FROM || 'Portfolio Contact <contact@jobaeralam.com>'
+    notifyFrom: env.CONTACT_NOTIFY_FROM || 'S M Jobaer Alam <hello@jobaeralam.com>'
   };
 }
 
