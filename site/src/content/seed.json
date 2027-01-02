@@ -514,6 +514,51 @@
     "ctaBody": "I build tailored PowerShell modules, Microsoft 365 automation tools, and Windows IT utilities on contract.",
     "items": [
       {
+        "id": "smart-pdf-editor",
+        "name": "Smart PDF Editor",
+        "version": "v1.1.0",
+        "category": "business",
+        "categoryLabel": "Business Apps",
+        "shortDesc": "Windows app to read, edit, sign, merge and protect PDF files. Click text on the page and type, make scanned pages searchable, and redact private data. Works offline.",
+        "fullDesc": "Smart PDF Editor (v1.1.0), created by S M Jobaer Alam, is a full PDF reader and editor for Windows. Edit text and pictures directly on the page, fill in forms, comment, organise pages and protect documents. Everything runs on your PC; your files are never uploaded.",
+        "features": [
+          "Edit on the page: click text and type, move and resize text boxes and pictures, and change font, size, colour and alignment.",
+          "Organise pages: reorder, rotate, merge, split, extract, compress, and export as pictures or text.",
+          "Smart tools: make scans searchable (OCR), pick out key sentences, save tables as CSV for Excel, create bookmarks and compare two PDFs.",
+          "Privacy and protection: AES-256 passwords, permanent redaction, and a finder for emails, phone numbers and card numbers.",
+          "Forms, comments, signature pictures, watermarks and page numbers."
+        ],
+        "requirements": "Windows 10 (version 1809 or later) / Windows 11, 64-bit • No administrator rights needed • Works offline",
+        "packageInfo": "42.6 MB (.zip) • Open source (AGPL v3)",
+        "usage": "Extract ZIP -> Run SmartPDFEditor-Setup-1.1.0.exe -> Follow the steps (see INSTALL.txt). If Windows SmartScreen appears, compare the SHA-256 of the ZIP first, then choose More info -> Run anyway.",
+        "sha256": "B430805C8D78AF02EA3BEC710DFF5C7E9AD78A0746D4475EE6DFD7269AEBCC5F",
+        "fileName": "SmartPDFEditor-v1.1.0.zip",
+        "downloadUrl": "downloads/SmartPDFEditor-v1.1.0.zip",
+        "isLiveFile": true
+      },
+      {
+        "id": "smart-pc-cleaner",
+        "name": "Smart PC Cleaner",
+        "version": "v1.1.0",
+        "category": "windows",
+        "categoryLabel": "Windows Utility",
+        "shortDesc": "Portable Windows cleaner for temporary files, old update downloads and browser cache, with DNS flush, network reset and malware scans by Microsoft Defender.",
+        "fullDesc": "Smart PC Cleaner (v1.1.0), created by S M Jobaer Alam, is a small portable tool that frees disk space and fixes common network problems. Scan first to see how much each item uses, then clean only what you tick. It does not touch documents, passwords, cookies or browsing history.",
+        "features": [
+          "Cleans temporary files, Windows Update downloads, browser cache, thumbnails, shader cache and crash reports.",
+          "Safe by design: files in use are skipped, and the Recycle Bin and previous Windows version are off unless you tick them.",
+          "Network repair: flush DNS, renew the IP address, or fully reset Winsock and TCP/IP.",
+          "Malware scans: quick, full or folder scan and threat removal through Microsoft Defender, with definitions updated first."
+        ],
+        "requirements": "Windows 10 / Windows 11 (x64) • Administrator rights • Microsoft Defender for malware scans",
+        "packageInfo": "86.51 KB (.zip) • Freeware, source included",
+        "usage": "Extract ZIP -> Run SmartPCCleaner.exe -> Click Yes -> Scan -> Tick items -> Clean. If Windows SmartScreen appears, compare the SHA-256 of the ZIP first, then choose More info -> Run anyway.",
+        "sha256": "014930B4A023D5719EF0A780CD37FC06B68BB5F06171DFA1B4DA732C90444906",
+        "fileName": "SmartPCCleaner-v1.1.0.zip",
+        "downloadUrl": "downloads/SmartPCCleaner-v1.1.0.zip",
+        "isLiveFile": true
+      },
+      {
         "id": "autopilot-operational-tools",
         "name": "Autopilot operational tools",
         "version": "v1.0.0",

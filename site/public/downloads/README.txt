@@ -11,6 +11,8 @@ filenames (case-sensitive on Linux App Service):
 6. Speed-Monitoring-DU-by-Jobaer-v1.0.0.zip
 7. Inventory-Management-by-Jobaer-v1.0.0.zip
 8. Autopilot-Operational-Tools-v1.0.0.zip
+9. SmartPDFEditor-v1.1.0.zip
+10. SmartPCCleaner-v1.1.0.zip
 
 After replacing a package, update its sha256, size and usage text in js/data.js.
 
