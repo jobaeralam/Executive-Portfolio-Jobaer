@@ -514,6 +514,29 @@
     "ctaBody": "I build tailored PowerShell modules, Microsoft 365 automation tools, and Windows IT utilities on contract.",
     "items": [
       {
+        "id": "netconfig-pro",
+        "name": "NetConfig Pro",
+        "version": "v1.0.0",
+        "category": "network",
+        "categoryLabel": "Network Tools",
+        "shortDesc": "Configure Cisco switches and routers with forms instead of typing commands. See the CLI, check the difference, approve, deploy over SSH and roll back. Includes a simulated lab.",
+        "fullDesc": "NetConfig Pro (v1.0.0), created by S M Jobaer Alam, is a graphical configuration and management tool for Cisco switches and routers. It runs on your own PC and opens in your browser. Practise with five simulated devices, no hardware needed. This first version was tested with simulated devices, not yet on real Cisco hardware, so try it on a test device before you use it on a live network.",
+        "features": [
+          "28 configuration forms: VLANs, ports, trunks, OSPF, BGP, NAT, access lists, VPN and more, with the Cisco commands shown as you type.",
+          "Safe deployment: see the difference, approve it, back up first, then the device is read again to check every command. Roll back when needed.",
+          "Dashboard, topology drawing, monitoring, alerts and troubleshooting tools.",
+          "Configuration backup, compare and restore, plus reusable templates.",
+          "User roles, audit log and encrypted storage of device passwords."
+        ],
+        "requirements": "Windows 10 / Windows 11 • Python 3.12 or newer • Internet for the first start • SSH enabled on your devices",
+        "packageInfo": "578.03 KB (.zip) • Freeware, source included",
+        "usage": "Install Python 3.12+ from python.org -> Extract ZIP -> Double-click \"Start with simulated lab.cmd\" to practise, or \"Start NetConfig Pro.cmd\" for your own devices -> Sign in as admin with the password shown in Notepad. Read docs/LIMITS.md before you use real devices.",
+        "sha256": "07E5F398BAE4E7BF494574FCA00FDAF152D01F1E12D2728254976AF3979DA0E8",
+        "fileName": "NetConfigPro-v1.0.0.zip",
+        "downloadUrl": "downloads/NetConfigPro-v1.0.0.zip",
+        "isLiveFile": true
+      },
+      {
         "id": "smart-pdf-editor",
         "name": "Smart PDF Editor",
         "version": "v1.1.0",
